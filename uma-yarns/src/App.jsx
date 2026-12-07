@@ -8,10 +8,7 @@ import Footer from './components/footer/Footer';
 
 export default function App() {
   const handleOpenEnquiry = () => {
-    const enquiryBtn = document.querySelector('.hero-nav-cta');
-    if (enquiryBtn) {
-      enquiryBtn.click();
-    }
+    window.dispatchEvent(new CustomEvent('uma:open-enquiry'));
   };
 
   const handleEnquireProduct = (product) => {

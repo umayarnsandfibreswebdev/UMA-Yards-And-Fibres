@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import './Hero.css';
 
 const HERO_IMAGE = '/hero-image.png';
@@ -200,6 +201,36 @@ export default function Hero() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Allow any section (e.g. Footer or ProductShowcase) to open the enquiry drawer
+  useEffect(() => {
+    const onOpenEnquiry = () => {
+      setSubmittedRef('');
+      setEnquiryOpen(true);
+    };
+
+    const onPreselectEnquiry = (e) => {
+      const product = e?.detail;
+      if (product?.title) {
+        setFormState((prev) => ({
+          ...prev,
+          category: 'Fabrics (Greige / Yarn-Dyed / Woven)',
+          requirements: prev.requirements
+            ? prev.requirements
+            : `Enquiring about ${product.title}${product.spec ? ` (${product.spec})` : ''}.`,
+        }));
+      }
+      setSubmittedRef('');
+      setEnquiryOpen(true);
+    };
+
+    window.addEventListener('uma:open-enquiry', onOpenEnquiry);
+    window.addEventListener('uma:preselect-enquiry', onPreselectEnquiry);
+    return () => {
+      window.removeEventListener('uma:open-enquiry', onOpenEnquiry);
+      window.removeEventListener('uma:preselect-enquiry', onPreselectEnquiry);
+    };
   }, []);
 
   // Pointer-reactive 3D tilt, golden sunlight sheen, and 2.5x loupe tracking
@@ -417,199 +448,201 @@ export default function Hero() {
         </div>
       )}
 
-      {/* B2B Trade Enquiry Slide-Over Drawer */}
-      {enquiryOpen && (
-        <div
-          className="drawer-backdrop"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) handleCloseDrawer();
-          }}
-        >
-          <aside
-            className="drawer-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-label="B2B Trade Enquiry"
+      {/* B2B Trade Enquiry Slide-Over Drawer (portaled above all section stacking contexts) */}
+      {enquiryOpen &&
+        createPortal(
+          <div
+            className="drawer-backdrop"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) handleCloseDrawer();
+            }}
           >
-            <div className="drawer-header">
-              <div>
-                <div className="drawer-kicker">Mill Direct Trade Desk · Coimbatore</div>
-                <h2 className="drawer-title">B2B Product &amp; Bulk Enquiry</h2>
-              </div>
-              <button
-                type="button"
-                className="drawer-close"
-                aria-label="Close enquiry drawer"
-                onClick={handleCloseDrawer}
-              >
-                ×
-              </button>
-            </div>
-
-            {submittedRef ? (
-              <div className="drawer-success">
-                <span className="drawer-ref">ENQUIRY REF: {submittedRef}</span>
-                <h3>Enquiry Submitted</h3>
-                <p>
-                  Thank you, <strong>{formState.contactName}</strong>. Our Coimbatore
-                  export and mill production desk has logged your enquiry for{' '}
-                  <strong>{formState.category}</strong> and will reply to{' '}
-                  <strong>{formState.email}</strong> with mill pricing, count availability,
-                  and lead times within 1 business day.
-                </p>
+            <aside
+              className="drawer-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-label="B2B Trade Enquiry"
+            >
+              <div className="drawer-header">
+                <div>
+                  <div className="drawer-kicker">Mill Direct Trade Desk · Coimbatore</div>
+                  <h2 className="drawer-title">B2B Product &amp; Bulk Enquiry</h2>
+                </div>
                 <button
                   type="button"
-                  className="drawer-submit"
+                  className="drawer-close"
+                  aria-label="Close enquiry drawer"
                   onClick={handleCloseDrawer}
                 >
-                  Done
+                  ×
                 </button>
               </div>
-            ) : (
-              <form className="drawer-form" onSubmit={handleEnquirySubmit}>
-                <div className="drawer-row-2">
-                  <div className="drawer-field">
-                    <label htmlFor="uyf-name">Your Name</label>
-                    <input
-                      id="uyf-name"
-                      type="text"
-                      required
-                      placeholder="Full name"
-                      value={formState.contactName}
-                      onChange={(e) =>
-                        setFormState({ ...formState, contactName: e.target.value })
-                      }
-                    />
-                  </div>
 
-                  <div className="drawer-field">
-                    <label htmlFor="uyf-company">Company / Mill Name</label>
-                    <input
-                      id="uyf-company"
-                      type="text"
-                      required
-                      placeholder="e.g. Atelier Sourcing GmbH"
-                      value={formState.company}
-                      onChange={(e) =>
-                        setFormState({ ...formState, company: e.target.value })
-                      }
-                    />
-                  </div>
-                </div>
-
-                <div className="drawer-row-2">
-                  <div className="drawer-field">
-                    <label htmlFor="uyf-email">Business Email</label>
-                    <input
-                      id="uyf-email"
-                      type="email"
-                      required
-                      placeholder="procurement@company.com"
-                      value={formState.email}
-                      onChange={(e) =>
-                        setFormState({ ...formState, email: e.target.value })
-                      }
-                    />
-                  </div>
-
-                  <div className="drawer-field">
-                    <label htmlFor="uyf-phone">Phone / WhatsApp</label>
-                    <input
-                      id="uyf-phone"
-                      type="tel"
-                      placeholder="+91 / International"
-                      value={formState.phone}
-                      onChange={(e) =>
-                        setFormState({ ...formState, phone: e.target.value })
-                      }
-                    />
-                  </div>
-                </div>
-
-                <div className="drawer-field">
-                  <label htmlFor="uyf-category">Product Division</label>
-                  <select
-                    id="uyf-category"
-                    value={formState.category}
-                    onChange={(e) =>
-                      setFormState({ ...formState, category: e.target.value })
-                    }
+              {submittedRef ? (
+                <div className="drawer-success">
+                  <span className="drawer-ref">ENQUIRY REF: {submittedRef}</span>
+                  <h3>Enquiry Submitted</h3>
+                  <p>
+                    Thank you, <strong>{formState.contactName}</strong>. Our Coimbatore
+                    export and mill production desk has logged your enquiry for{' '}
+                    <strong>{formState.category}</strong> and will reply to{' '}
+                    <strong>{formState.email}</strong> with mill pricing, count availability,
+                    and lead times within 1 business day.
+                  </p>
+                  <button
+                    type="button"
+                    className="drawer-submit"
+                    onClick={handleCloseDrawer}
                   >
-                    <option value="Fibres (Cotton, Bamboo, Modal, Hemp & Blends)">
-                      Fibres (Cotton, Bamboo, Modal, Hemp &amp; Blends)
-                    </option>
-                    <option value="Yarns (Ring-Spun / Compact / Blended)">
-                      Yarns (Ring-Spun / Compact / Blended)
-                    </option>
-                    <option value="Fabrics (Greige / Yarn-Dyed / Woven)">
-                      Fabrics (Greige / Yarn-Dyed / Woven)
-                    </option>
-                    <option value="Towels & Home Textiles">
-                      Towels &amp; Home Textiles
-                    </option>
-                    <option value="Garments (OEM / Bulk Manufacturing)">
-                      Garments (OEM / Bulk Manufacturing)
-                    </option>
-                    <option value="Custom Mill Specification">
-                      Custom Mill Specification
-                    </option>
-                  </select>
+                    Done
+                  </button>
                 </div>
+              ) : (
+                <form className="drawer-form" onSubmit={handleEnquirySubmit}>
+                  <div className="drawer-row-2">
+                    <div className="drawer-field">
+                      <label htmlFor="uyf-name">Your Name</label>
+                      <input
+                        id="uyf-name"
+                        type="text"
+                        required
+                        placeholder="Full name"
+                        value={formState.contactName}
+                        onChange={(e) =>
+                          setFormState({ ...formState, contactName: e.target.value })
+                        }
+                      />
+                    </div>
 
-                <div className="drawer-row-2">
+                    <div className="drawer-field">
+                      <label htmlFor="uyf-company">Company / Mill Name</label>
+                      <input
+                        id="uyf-company"
+                        type="text"
+                        required
+                        placeholder="e.g. Atelier Sourcing GmbH"
+                        value={formState.company}
+                        onChange={(e) =>
+                          setFormState({ ...formState, company: e.target.value })
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div className="drawer-row-2">
+                    <div className="drawer-field">
+                      <label htmlFor="uyf-email">Business Email</label>
+                      <input
+                        id="uyf-email"
+                        type="email"
+                        required
+                        placeholder="procurement@company.com"
+                        value={formState.email}
+                        onChange={(e) =>
+                          setFormState({ ...formState, email: e.target.value })
+                        }
+                      />
+                    </div>
+
+                    <div className="drawer-field">
+                      <label htmlFor="uyf-phone">Phone / WhatsApp</label>
+                      <input
+                        id="uyf-phone"
+                        type="tel"
+                        placeholder="+91 / International"
+                        value={formState.phone}
+                        onChange={(e) =>
+                          setFormState({ ...formState, phone: e.target.value })
+                        }
+                      />
+                    </div>
+                  </div>
+
                   <div className="drawer-field">
-                    <label htmlFor="uyf-volume">Estimated Quantity</label>
-                    <input
-                      id="uyf-volume"
-                      type="text"
-                      required
-                      placeholder="e.g. 5,000 kg / 10,000 m"
-                      value={formState.volume}
+                    <label htmlFor="uyf-category">Product Division</label>
+                    <select
+                      id="uyf-category"
+                      value={formState.category}
                       onChange={(e) =>
-                        setFormState({ ...formState, volume: e.target.value })
+                        setFormState({ ...formState, category: e.target.value })
+                      }
+                    >
+                      <option value="Fibres (Cotton, Bamboo, Modal, Hemp & Blends)">
+                        Fibres (Cotton, Bamboo, Modal, Hemp &amp; Blends)
+                      </option>
+                      <option value="Yarns (Ring-Spun / Compact / Blended)">
+                        Yarns (Ring-Spun / Compact / Blended)
+                      </option>
+                      <option value="Fabrics (Greige / Yarn-Dyed / Woven)">
+                        Fabrics (Greige / Yarn-Dyed / Woven)
+                      </option>
+                      <option value="Towels & Home Textiles">
+                        Towels &amp; Home Textiles
+                      </option>
+                      <option value="Garments (OEM / Bulk Manufacturing)">
+                        Garments (OEM / Bulk Manufacturing)
+                      </option>
+                      <option value="Custom Mill Specification">
+                        Custom Mill Specification
+                      </option>
+                    </select>
+                  </div>
+
+                  <div className="drawer-row-2">
+                    <div className="drawer-field">
+                      <label htmlFor="uyf-volume">Estimated Quantity</label>
+                      <input
+                        id="uyf-volume"
+                        type="text"
+                        required
+                        placeholder="e.g. 5,000 kg / 10,000 m"
+                        value={formState.volume}
+                        onChange={(e) =>
+                          setFormState({ ...formState, volume: e.target.value })
+                        }
+                      />
+                    </div>
+
+                    <div className="drawer-field">
+                      <label htmlFor="uyf-dest">Destination Port / Country</label>
+                      <input
+                        id="uyf-dest"
+                        type="text"
+                        required
+                        placeholder="e.g. Rotterdam, EU / USA"
+                        value={formState.destination}
+                        onChange={(e) =>
+                          setFormState({ ...formState, destination: e.target.value })
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div className="drawer-field">
+                    <label htmlFor="uyf-requirements">
+                      Technical Specifications &amp; Requirements
+                    </label>
+                    <textarea
+                      id="uyf-requirements"
+                      rows={4}
+                      required
+                      placeholder="Share yarn count (e.g. Ne 40/1), composition, GSM, fabric width, certifications (GOTS / GRS / BCI / OCS), and target delivery schedule."
+                      value={formState.requirements}
+                      onChange={(e) =>
+                        setFormState({ ...formState, requirements: e.target.value })
                       }
                     />
                   </div>
 
-                  <div className="drawer-field">
-                    <label htmlFor="uyf-dest">Destination Port / Country</label>
-                    <input
-                      id="uyf-dest"
-                      type="text"
-                      required
-                      placeholder="e.g. Rotterdam, EU / USA"
-                      value={formState.destination}
-                      onChange={(e) =>
-                        setFormState({ ...formState, destination: e.target.value })
-                      }
-                    />
-                  </div>
-                </div>
-
-                <div className="drawer-field">
-                  <label htmlFor="uyf-requirements">
-                    Technical Specifications &amp; Requirements
-                  </label>
-                  <textarea
-                    id="uyf-requirements"
-                    rows={4}
-                    required
-                    placeholder="Share yarn count (e.g. Ne 40/1), composition, GSM, fabric width, certifications (GOTS / GRS / BCI / OCS), and target delivery schedule."
-                    value={formState.requirements}
-                    onChange={(e) =>
-                      setFormState({ ...formState, requirements: e.target.value })
-                    }
-                  />
-                </div>
-
-                <button type="submit" className="drawer-submit">
-                  Send B2B Enquiry →
-                </button>
-              </form>
-            )}
-          </aside>
-        </div>
-      )}
+                  <button type="submit" className="drawer-submit">
+                    Send B2B Enquiry →
+                  </button>
+                </form>
+              )}
+            </aside>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

@@ -38,10 +38,7 @@ export default function Footer({ onOpenEnquiry }) {
       onOpenEnquiry();
       return;
     }
-    const enquiryBtn = document.querySelector('.hero-nav-cta');
-    if (enquiryBtn) {
-      enquiryBtn.click();
-    }
+    window.dispatchEvent(new CustomEvent('uma:open-enquiry'));
   };
 
   const handleBackToTop = () => {
@@ -152,7 +149,7 @@ export default function Footer({ onOpenEnquiry }) {
               className="uma-footer-swatch-cta"
               onClick={handleEnquireClick}
             >
-              Request Swatch Book &amp; Mill Quote →
+              Enquire →
             </button>
           </div>
         </div>
@@ -162,12 +159,6 @@ export default function Footer({ onOpenEnquiry }) {
           <p className="uma-footer-copy">
             &copy; {CURRENT_YEAR} Uma Yarns &amp; Fibres. All rights reserved.
           </p>
-
-          <div className="uma-footer-selvedge-mark" aria-hidden="true">
-            <span className="uma-footer-diamond" />
-            <span>Ne 1/6 – 1/120 · Loomstate &amp; Finished</span>
-            <span className="uma-footer-diamond" />
-          </div>
 
           <button
             type="button"
