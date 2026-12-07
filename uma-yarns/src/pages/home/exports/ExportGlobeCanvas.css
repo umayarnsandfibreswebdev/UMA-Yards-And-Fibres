@@ -1,0 +1,64 @@
+.globe-stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.globe-stage:active {
+  cursor: grabbing;
+}
+
+/* Warm daylight aura behind upper-left of the globe */
+.globe-stage::before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 28% 28%,
+    rgba(255, 250, 238, 0.9) 0%,
+    rgba(244, 226, 194, 0.35) 45%,
+    rgba(244, 226, 194, 0) 75%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Soft studio shadow beneath the floating globe */
+.globe-stage::after {
+  content: '';
+  position: absolute;
+  bottom: 4%;
+  left: 16%;
+  right: 16%;
+  height: 11%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(59, 50, 43, 0.24) 0%,
+    rgba(59, 50, 43, 0.07) 52%,
+    rgba(59, 50, 43, 0) 76%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.globe-webgl-mount {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.globe-webgl-mount canvas {
+  outline: none;
+}

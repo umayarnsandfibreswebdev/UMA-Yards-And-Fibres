@@ -1,0 +1,249 @@
+/* =========================================================
+   UMA YARNS & FIBRES — EDITORIAL PRODUCT SHOWCASE
+   ========================================================= */
+
+.showcase-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-ivory);
+  color: var(--ink-espresso);
+  padding: 6.5rem 3.25rem;
+  border-top: 1px solid var(--border-warm);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.showcase-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* ---------- Editorial Header & Category Tabs ---------- */
+
+.showcase-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 2.5rem;
+  align-items: end;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-warm);
+}
+
+.showcase-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.85rem;
+}
+
+.showcase-kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-terracotta);
+}
+
+.showcase-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.45rem, 4.2vw, 3.85rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink-espresso);
+}
+
+.showcase-headline em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-terracotta);
+}
+
+.showcase-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.showcase-intro {
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: var(--ink-taupe);
+}
+
+.showcase-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.showcase-filter-btn {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-alabaster);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-taupe);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.showcase-filter-btn:hover {
+  border-color: var(--accent-brass);
+  color: var(--ink-espresso);
+}
+
+.showcase-filter-btn.is-active {
+  background: var(--ink-espresso);
+  border-color: var(--ink-espresso);
+  color: var(--bg-ivory);
+}
+
+/* ---------- 4-Column Lookbook Swatch Grid (No Jump / No Lift) ---------- */
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.showcase-card {
+  background: var(--bg-alabaster);
+  border: 1px solid var(--border-warm);
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.3s ease;
+}
+
+.showcase-card:hover {
+  border-color: rgba(184, 138, 82, 0.55);
+}
+
+.showcase-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-oatmeal);
+}
+
+.showcase-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.showcase-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(250, 247, 241, 0.9);
+  border: 1px solid rgba(184, 138, 82, 0.35);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-espresso);
+  pointer-events: none;
+}
+
+.showcase-meta {
+  padding: 0 0.45rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.showcase-spec {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.showcase-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink-espresso);
+}
+
+.showcase-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-taupe);
+  margin-bottom: 0.5rem;
+}
+
+.showcase-card-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-warm);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-espresso);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.showcase-card-btn:hover {
+  background: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: var(--bg-ivory);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1160px) {
+  .showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .showcase-section {
+    padding: 5rem 1.75rem;
+  }
+  .showcase-header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .showcase-section {
+    padding: 4rem 1.25rem;
+  }
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}

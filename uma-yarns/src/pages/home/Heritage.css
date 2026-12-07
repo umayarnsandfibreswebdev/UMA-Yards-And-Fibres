@@ -1,0 +1,575 @@
+/* =========================================================
+   UMA YARNS & FIBRES — SECTION 2: ABOUT & MILL HERITAGE
+   ========================================================= */
+
+.heritage-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-ivory);
+  color: var(--ink-espresso);
+  padding: 6.5rem 3.25rem 6rem;
+  border-top: 1px solid var(--border-warm);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Subtle architectural linen grain */
+.heritage-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: radial-gradient(rgba(36, 30, 24, 0.14) 0.55px, transparent 0.55px);
+  background-size: 7px 7px;
+  z-index: 0;
+}
+
+.heritage-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
+/* ---------- Animated Spun-Thread Section Header ---------- */
+
+.heritage-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.heritage-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  white-space: nowrap;
+}
+
+.heritage-thread-svg {
+  flex: 1;
+  height: 14px;
+  overflow: visible;
+}
+
+.heritage-thread-path {
+  fill: none;
+  stroke: var(--accent-brass);
+  stroke-width: 1.1;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  transition: stroke-dashoffset 1.4s var(--ease-silk);
+}
+
+.heritage-section.is-visible .heritage-thread-path {
+  stroke-dashoffset: 0;
+}
+
+.heritage-coords {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* ---------- Asymmetric Editorial Grid ---------- */
+
+.heritage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
+  gap: 4.5rem;
+  align-items: center;
+}
+
+.heritage-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.heritage-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 4.1vw, 3.85rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--ink-espresso);
+}
+
+.heritage-headline em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-terracotta);
+}
+
+.heritage-lead {
+  font-size: 1.16rem;
+  line-height: 1.75;
+  color: var(--ink-taupe);
+  max-width: 54ch;
+}
+
+.heritage-body-copy {
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: var(--ink-taupe);
+  max-width: 54ch;
+}
+
+/* ---------- Interactive B2B Capability Pillars ---------- */
+
+.heritage-pillars {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-warm);
+}
+
+.heritage-pillar {
+  border-bottom: 1px solid var(--border-warm);
+  transition: background-color 0.25s ease;
+}
+
+.heritage-pillar.is-active {
+  background: rgba(246, 241, 231, 0.72);
+}
+
+.heritage-pillar-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1rem;
+  text-align: left;
+}
+
+.heritage-pillar-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-terracotta);
+  letter-spacing: 0.08em;
+}
+
+.heritage-pillar-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--ink-espresso);
+}
+
+.heritage-pillar-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-ivory);
+}
+
+.heritage-pillar.is-active .heritage-pillar-tag {
+  border-color: var(--accent-brass);
+  color: var(--ink-espresso);
+}
+
+.heritage-pillar-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--ease-silk);
+}
+
+.heritage-pillar.is-active .heritage-pillar-panel {
+  grid-template-rows: 1fr;
+}
+
+.heritage-pillar-inner {
+  overflow: hidden;
+}
+
+.heritage-pillar-content {
+  padding: 0 1rem 1.25rem 3.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.heritage-pillar-desc {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink-taupe);
+}
+
+.heritage-pillar-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.heritage-spec-chip {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-espresso);
+  background: var(--bg-alabaster);
+  border: 1px solid rgba(184, 138, 82, 0.35);
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+}
+
+/* ---------- Right Architectural Visual Stage ---------- */
+
+.heritage-visual-col {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  perspective: 1200px;
+}
+
+.heritage-frame-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 22px;
+  padding: 12px;
+  background: var(--bg-alabaster);
+  border: 1px solid var(--border-warm);
+  box-shadow: var(--shadow-soft);
+  transform: rotateX(var(--card-tilt-y, 0deg)) rotateY(var(--card-tilt-x, 0deg));
+  transition: transform 0.25s var(--ease-silk);
+  will-change: transform;
+}
+
+.heritage-photo-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #efe6d8 0%, #dfd0b8 55%, #cbb697 100%);
+}
+
+.heritage-photo {
+  position: absolute;
+  inset: -4% 0;
+  width: 100%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: translateY(var(--parallax-y, 0px)) scale(1.02);
+  transition: transform 0.25s ease-out;
+}
+
+.heritage-photo-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  gap: 0.5rem;
+  color: var(--ink-taupe);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.heritage-photo-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 250, 240, 0.08) 0%,
+    rgba(36, 30, 24, 0) 58%,
+    rgba(36, 30, 24, 0.24) 100%
+  );
+}
+
+/* Floating Frosted Telemetry Plaque */
+.heritage-plaque {
+  position: absolute;
+  left: -24px;
+  bottom: 28px;
+  max-width: 310px;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: var(--surface-glass-strong);
+  border: 1px solid rgba(184, 138, 82, 0.38);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.heritage-plaque-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.heritage-plaque-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.heritage-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-terracotta);
+  box-shadow: 0 0 0 4px rgba(168, 93, 56, 0.16);
+}
+
+.heritage-plaque-title {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--ink-espresso);
+  line-height: 1.2;
+}
+
+.heritage-plaque-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border-warm);
+}
+
+.heritage-plaque-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.heritage-plaque-stat span:first-child {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.heritage-plaque-stat span:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-espresso);
+}
+
+/* ---------- Scroll-Triggered Mill Metrics Band ---------- */
+
+.heritage-metrics-band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.heritage-metric-card {
+  padding: 1.6rem 1.5rem;
+  border-radius: 18px;
+  background: var(--bg-alabaster);
+  border: 1px solid var(--border-warm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: transform 0.28s var(--ease-silk), border-color 0.28s ease;
+}
+
+.heritage-metric-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-brass);
+}
+
+.heritage-metric-num {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ink-espresso);
+}
+
+.heritage-metric-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.heritage-metric-note {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-taupe);
+}
+
+/* ---------- Interactive Global Certifications Bar ---------- */
+
+.heritage-certs {
+  border-radius: 20px;
+  background: var(--bg-alabaster);
+  border: 1px solid var(--border-warm);
+  padding: 1.65rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.heritage-certs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.heritage-certs-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-taupe);
+}
+
+.heritage-certs-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.heritage-cert-btn {
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-ivory);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-taupe);
+  transition: all 0.22s var(--ease-silk);
+}
+
+.heritage-cert-btn:hover {
+  border-color: var(--accent-brass);
+  color: var(--ink-espresso);
+}
+
+.heritage-cert-btn.is-active {
+  background: var(--ink-espresso);
+  border-color: var(--ink-espresso);
+  color: var(--bg-ivory);
+}
+
+.heritage-cert-detail {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-warm);
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.heritage-cert-full {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink-espresso);
+}
+
+.heritage-cert-scope {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-taupe);
+}
+
+.heritage-cert-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(168, 93, 56, 0.1);
+  border: 1px solid rgba(168, 93, 56, 0.25);
+  white-space: nowrap;
+}
+
+/* ---------- Responsive Adjustments ---------- */
+
+@media (max-width: 1080px) {
+  .heritage-section {
+    padding: 5rem 1.75rem;
+  }
+  .heritage-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .heritage-visual-col {
+    justify-content: center;
+  }
+  .heritage-frame-wrap {
+    max-width: 560px;
+  }
+  .heritage-plaque {
+    left: 16px;
+    bottom: 16px;
+  }
+  .heritage-metrics-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .heritage-cert-detail {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    justify-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .heritage-section {
+    padding: 4rem 1.25rem;
+  }
+  .heritage-coords {
+    display: none;
+  }
+  .heritage-lead {
+    font-size: 1.06rem;
+  }
+  .heritage-body-copy {
+    font-size: 0.98rem;
+  }
+  .heritage-pillar-btn {
+    grid-template-columns: 32px 1fr;
+  }
+  .heritage-pillar-tag {
+    display: none;
+  }
+  .heritage-pillar-content {
+    padding: 0 0.75rem 1.15rem 2.75rem;
+  }
+  .heritage-metrics-band {
+    grid-template-columns: 1fr;
+  }
+  .heritage-certs {
+    padding: 1.25rem;
+  }
+}
