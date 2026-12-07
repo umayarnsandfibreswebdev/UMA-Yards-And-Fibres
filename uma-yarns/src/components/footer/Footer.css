@@ -1,0 +1,310 @@
+/* =========================================================
+   UMA YARNS & FIBRES — COMPACT EDITORIAL MILL FOOTER
+   ========================================================= */
+
+.uma-footer {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(168, 93, 56, 0.14) 0%, transparent 52%),
+    radial-gradient(ellipse at 86% 85%, rgba(184, 138, 82, 0.09) 0%, transparent 48%),
+    #1d1712;
+  color: var(--bg-alabaster);
+  border-top: 1px solid rgba(184, 138, 82, 0.32);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Subtle architectural warp & weft textile texture */
+.uma-footer-weave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(250, 247, 241, 0.04) 0px,
+      rgba(250, 247, 241, 0.04) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(250, 247, 241, 0.03) 0px,
+      rgba(250, 247, 241, 0.03) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+}
+
+.uma-footer-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 3.75rem 3.25rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+/* ---------- 2-Column Content Grid ---------- */
+
+.uma-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.15fr) minmax(280px, 0.85fr);
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.uma-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+/* Brand Colophon */
+.uma-footer-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.uma-footer-monogram {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 138, 82, 0.7);
+  background: rgba(250, 247, 241, 0.06);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #d6855c;
+  box-shadow: inset 0 0 0 3px rgba(29, 23, 18, 0.9);
+  flex-shrink: 0;
+}
+
+.uma-footer-brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--bg-ivory);
+  line-height: 1.15;
+}
+
+.uma-footer-brand-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  margin-top: 0.2rem;
+}
+
+.uma-footer-brand-desc {
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: rgba(246, 241, 231, 0.7);
+  max-width: 46ch;
+}
+
+/* Interactive Certifications */
+.uma-footer-certs {
+  margin-top: 0.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(246, 241, 231, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.uma-footer-col-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 231, 0.58);
+}
+
+.uma-footer-cert-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.uma-footer-cert-pill {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 241, 231, 0.18);
+  background: rgba(250, 247, 241, 0.04);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: rgba(246, 241, 231, 0.78);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.uma-footer-cert-pill:hover {
+  border-color: var(--accent-brass);
+  color: var(--bg-ivory);
+}
+
+.uma-footer-cert-pill.is-active {
+  background: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: var(--bg-ivory);
+}
+
+.uma-footer-cert-note {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(246, 241, 231, 0.64);
+  min-height: 2.2em;
+  max-width: 52ch;
+}
+
+/* Column Heading */
+.uma-footer-col-heading {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(246, 241, 231, 0.1);
+}
+
+/* Mill & Dispatch Desk */
+.uma-footer-desk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.uma-footer-desk-item dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 231, 0.54);
+}
+
+.uma-footer-desk-item dd {
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--bg-alabaster);
+}
+
+.uma-footer-swatch-cta {
+  margin-top: 0.5rem;
+  align-self: flex-start;
+  padding: 0.68rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 138, 82, 0.48);
+  background: rgba(184, 138, 82, 0.12);
+  color: var(--bg-ivory);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.uma-footer-swatch-cta:hover {
+  background: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  transform: translateY(-1px);
+}
+
+/* ---------- Bottom Selvedge Bar ---------- */
+
+.uma-footer-bottom {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(246, 241, 231, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.uma-footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: rgba(246, 241, 231, 0.54);
+}
+
+.uma-footer-selvedge-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 231, 0.68);
+}
+
+.uma-footer-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-brass);
+  transform: rotate(45deg);
+}
+
+.uma-footer-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 231, 0.72);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.uma-footer-top-link:hover {
+  color: #d6855c;
+  transform: translateY(-1px);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .uma-footer-inner {
+    padding: 3.25rem 1.75rem 2rem;
+  }
+
+  .uma-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .uma-footer-inner {
+    padding: 2.75rem 1.25rem 1.75rem;
+    gap: 2rem;
+  }
+
+  .uma-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

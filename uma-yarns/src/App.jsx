@@ -3,8 +3,17 @@ import Hero from './pages/home/Hero';
 import Heritage from './pages/home/Heritage';
 import ProductShowcase from './pages/home/materials/ProductShowcase';
 import ExportSection from './pages/home/exports/ExportSection';
+import MakingProcess from './pages/home/makingProcess/MakingProcess';
+import Footer from './components/footer/Footer';
 
 export default function App() {
+  const handleOpenEnquiry = () => {
+    const enquiryBtn = document.querySelector('.hero-nav-cta');
+    if (enquiryBtn) {
+      enquiryBtn.click();
+    }
+  };
+
   const handleEnquireProduct = (product) => {
     const heroEl = document.getElementById('top');
     if (heroEl) {
@@ -22,11 +31,15 @@ export default function App() {
   };
 
   return (
-    <main id="top">
-      <Hero />
-      <Heritage />
-      <ProductShowcase onEnquireProduct={handleEnquireProduct} />
-      <ExportSection />
-    </main>
+    <div id="top">
+      <main>
+        <Hero />
+        <Heritage />
+        <ProductShowcase onEnquireProduct={handleEnquireProduct} />
+        <MakingProcess />
+        <ExportSection />
+      </main>
+      <Footer onOpenEnquiry={handleOpenEnquiry} />
+    </div>
   );
 }
