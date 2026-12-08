@@ -63,62 +63,107 @@
   outline: none;
 }
 
-/* Crisp Country Marker Badges */
+/* Crisp Country Callouts Placed in Free Space Around Each Country */
+.globe-pin-anchor {
+  position: relative;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
 .globe-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  transform: translate(-50%, -100%);
-  padding: 0.22rem 0.55rem;
-  border-radius: 999px;
-  background: rgba(36, 30, 24, 0.88);
-  border: 1px solid rgba(230, 201, 153, 0.5);
-  color: #faf7f1;
+  gap: 0.32rem;
+  color: #fff6e6;
   font-family: var(--font-mono);
   font-size: 0.62rem;
+  font-weight: 500;
   letter-spacing: 0.05em;
   white-space: nowrap;
   cursor: pointer;
   pointer-events: auto;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
+    color 0.2s ease,
     opacity 0.25s ease,
     transform 0.2s ease;
 }
 
-.globe-pin:hover {
+.globe-pin-stem {
+  width: 14px;
+  height: 1px;
+  background: rgba(244, 211, 152, 0.72);
+  flex-shrink: 0;
+}
+
+.globe-pin-label {
+  padding: 0.14rem 0.42rem;
+  border-radius: 4px;
+  background: rgba(36, 30, 24, 0.78);
+  border: 1px solid rgba(230, 201, 153, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+/* Directional offsets into open ocean */
+.globe-pin.dir-w {
+  flex-direction: row-reverse;
+  transform: translate(-100%, -50%);
+}
+
+.globe-pin.dir-nw {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% - 4px), calc(-100% - 10px));
+}
+
+.globe-pin.dir-sw {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% - 4px), 10px);
+}
+
+.globe-pin.dir-ne {
+  transform: translate(4px, calc(-100% - 10px));
+}
+
+.globe-pin.dir-se {
+  transform: translate(4px, 10px);
+}
+
+.globe-pin.dir-s {
+  flex-direction: column;
+  transform: translate(-50%, 6px);
+}
+
+.globe-pin.dir-s .globe-pin-stem {
+  width: 1px;
+  height: 12px;
+}
+
+.globe-pin:hover .globe-pin-label {
   background: var(--accent-terracotta);
   border-color: #fff4dc;
 }
 
 .globe-pin.is-origin {
-  background: var(--accent-terracotta);
-  border-color: #fff4dc;
   cursor: default;
 }
 
-.globe-pin.is-active {
+.globe-pin.is-origin .globe-pin-label {
+  background: var(--accent-terracotta);
+  border-color: #fff4dc;
+  color: #fff8eb;
+}
+
+.globe-pin.is-active .globe-pin-label {
   background: #d96f3a;
   border-color: #fff6e4;
-  transform: translate(-50%, -108%) scale(1.08);
+  color: #fff9ee;
 }
 
 .globe-pin.is-dimmed {
-  opacity: 0.45;
-}
-
-.globe-pin-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ffd793;
-  flex-shrink: 0;
-}
-
-.globe-pin.is-origin .globe-pin-dot {
-  background: #fff8e8;
+  opacity: 0.38;
 }
 
 .globe-tooltip {

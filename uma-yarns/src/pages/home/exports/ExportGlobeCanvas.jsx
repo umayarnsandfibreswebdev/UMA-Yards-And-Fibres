@@ -51,13 +51,15 @@ const COUNTRY_MARKERS = [
     lat: MILL_ORIGIN.lat,
     lng: MILL_ORIGIN.lng,
     isOrigin: true,
+    dir: 'dir-w',
   },
   {
     id: 'india',
     label: 'India',
-    lat: 21.8,
-    lng: 78.9,
+    lat: 21.0,
+    lng: 72.8,
     isOrigin: false,
+    dir: 'dir-nw',
   },
   {
     id: 'singapore',
@@ -65,34 +67,39 @@ const COUNTRY_MARKERS = [
     lat: 1.3521,
     lng: 103.8198,
     isOrigin: false,
+    dir: 'dir-sw',
   },
   {
     id: 'malaysia',
     label: 'Malaysia',
-    lat: 4.2105,
-    lng: 101.9758,
+    lat: 4.8,
+    lng: 103.4,
     isOrigin: false,
+    dir: 'dir-ne',
   },
   {
     id: 'sri-lanka',
     label: 'Sri Lanka',
-    lat: 7.8731,
-    lng: 80.7718,
+    lat: 7.4,
+    lng: 81.4,
     isOrigin: false,
+    dir: 'dir-se',
   },
   {
     id: 'mexico',
     label: 'Mexico',
-    lat: 23.6345,
-    lng: -102.5528,
+    lat: 21.5,
+    lng: -105.0,
     isOrigin: false,
+    dir: 'dir-sw',
   },
   {
     id: 'south-africa',
     label: 'South Africa',
-    lat: -29.0,
+    lat: -31.5,
     lng: 24.5,
     isOrigin: false,
+    dir: 'dir-s',
   },
 ];
 
@@ -171,17 +178,20 @@ export default function ExportGlobeCanvas({ selectedId, onSelectMarket }) {
       .arcDashGap(0.22)
       .arcDashAnimateTime(2600)
       .arcCurveResolution(64)
-      // Crisp interactive HTML country badges
+      // Crisp interactive HTML country callouts placed in open ocean space beside each country
       .htmlElementsData(COUNTRY_MARKERS)
       .htmlLat('lat')
       .htmlLng('lng')
-      .htmlAltitude((d) => (d.isOrigin ? 0.055 : 0.035))
+      .htmlAltitude((d) => (d.isOrigin ? 0.05 : 0.032))
       .htmlElement((d) => {
+        const anchor = document.createElement('div');
+        anchor.className = 'globe-pin-anchor';
+
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `globe-pin ${d.isOrigin ? 'is-origin' : ''}`;
+        btn.className = `globe-pin ${d.dir} ${d.isOrigin ? 'is-origin' : ''}`;
         btn.dataset.marketId = d.id;
-        btn.innerHTML = `<span class="globe-pin-dot"></span><span class="globe-pin-label">${d.label}</span>`;
+        btn.innerHTML = `<span class="globe-pin-stem"></span><span class="globe-pin-label">${d.label}</span>`;
         if (!d.isOrigin) {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -190,7 +200,9 @@ export default function ExportGlobeCanvas({ selectedId, onSelectMarket }) {
             }
           });
         }
-        return btn;
+
+        anchor.appendChild(btn);
+        return anchor;
       });
 
     // Deep warm espresso-charcoal ocean sphere
