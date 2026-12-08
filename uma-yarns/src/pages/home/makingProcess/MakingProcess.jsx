@@ -5,11 +5,14 @@ import './MakingProcess.css';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
+// Mirrors STATION_SIDE in MakingProcessScene: odd index is on the right, even is on the left
+const PHOTO_ON_RIGHT = [false, true, false, true];
+
 export default function MakingProcess() {
   const trackRef = useRef(null);
   const progressRef = useRef(0);
+  const captionRefs = useRef([]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [percent, setPercent] = useState(0);
 
   useEffect(() => {
     let raf = null;
@@ -26,8 +29,6 @@ export default function MakingProcess() {
 
       const idx = clamp(Math.floor(p * STAGES.length), 0, STAGES.length - 1);
       setActiveIndex((prev) => (prev === idx ? prev : idx));
-      const pct = Math.round(p * 100);
-      setPercent((prev) => (prev === pct ? prev : pct));
     };
 
     const onScroll = () => {
@@ -44,86 +45,64 @@ export default function MakingProcess() {
     };
   }, []);
 
-  const jumpToStage = (i) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const range = Math.max(el.offsetHeight - window.innerHeight, 1);
-    window.scrollTo({
-      top: top + range * (i / STAGES.length) + 4,
-      behavior: 'smooth',
-    });
-  };
-
   const stage = STAGES[activeIndex];
 
   return (
-    <section id="process" className="making-section" aria-label="Manufacturing and Spinning Process">
+    <section
+      id="process"
+      className="making-section"
+      aria-label="Manufacturing and Spinning Process"
+    >
       <div
         ref={trackRef}
         className="making-track"
         style={{ height: `${STAGES.length * 100}vh` }}
       >
         <div className="making-sticky">
-          <div className="making-copy">
-
+          <header className="making-section-header">
+            <div className="making-kicker">
+              <span>Spinning &amp; Weaving Process</span>
+              <span className="making-kicker-line" aria-hidden="true" />
+            </div>
             <h2 className="making-headline">
-              One Continuous Thread,
-              <br />
-              <em>From Raw Bale to Export Loom.</em>
+              From Raw Bale <em>to Export Loom.</em>
             </h2>
-
-            <div key={stage.id} className="making-stage-card" aria-live="polite">
-              <div className="making-stage-meta">
-                <span>
-                  {stage.step} / {String(STAGES.length).padStart(2, '0')}
-                </span>
-              </div>
-              <h3 className="making-stage-title">{stage.title}</h3>
-              <p className="making-stage-subtitle">{stage.subtitle}</p>
-              <p className="making-stage-desc">{stage.description}</p>
-
-              <dl className="making-telemetry">
-                {stage.telemetry.map((item) => (
-                  <div key={item.label}>
-                    <dt>{item.label}</dt>
-                    <dd>{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <ul className="making-specs">
-                {stage.specs.map((spec) => (
-                  <li key={spec}>{spec}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="making-progress" aria-hidden="true">
-              <span style={{ transform: `scaleX(${percent / 100})` }} />
-            </div>
-
-            <nav className="making-stage-nav" aria-label="Jump to process stage">
-              {STAGES.map((s, idx) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  className={`making-stage-jump ${idx === activeIndex ? 'is-current' : ''}`}
-                  aria-current={idx === activeIndex ? 'step' : undefined}
-                  onClick={() => jumpToStage(idx)}
-                >
-                  {s.step} · {s.nav}
-                </button>
-              ))}
-            </nav>
-          </div>
+          </header>
 
           <div className="making-scene-wrap">
-            <MakingProcessScene progressRef={progressRef} />
+            <MakingProcessScene
+              progressRef={progressRef}
+              captionRefs={captionRefs}
+            />
+
             <div className="making-scene-hud" aria-hidden="true">
-              
+              <span className="making-scene-stage-tag">
+                {stage.step} / {String(STAGES.length).padStart(2, '0')}
+              </span>
               <span className="making-scene-hint">Scroll to unspool</span>
             </div>
+
+            {STAGES.map((s, idx) => {
+              const isCurrentMobile = idx === activeIndex;
+              const sideClass = PHOTO_ON_RIGHT[idx]
+                ? 'is-caption-left'
+                : 'is-caption-right';
+
+              return (
+                <div
+                  key={s.id}
+                  ref={(el) => {
+                    captionRefs.current[idx] = el;
+                  }}
+                  className={`making-stage-caption ${sideClass} ${
+                    isCurrentMobile ? 'is-mobile-active' : ''
+                  }`}
+                >
+                  <h3 className="making-caption-title">{s.title}</h3>
+                  <p className="making-caption-sub">{s.subtitle}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

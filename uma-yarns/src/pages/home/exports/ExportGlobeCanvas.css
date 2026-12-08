@@ -1,7 +1,7 @@
 .globe-stage {
   position: relative;
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   aspect-ratio: 1 / 1;
   margin: 0 auto;
   display: flex;
@@ -19,15 +19,15 @@
 .globe-stage::before {
   content: '';
   position: absolute;
-  inset: 8%;
+  inset: 6%;
   border-radius: 50%;
   background: radial-gradient(
-    circle at 28% 28%,
-    rgba(255, 250, 238, 0.9) 0%,
-    rgba(244, 226, 194, 0.35) 45%,
-    rgba(244, 226, 194, 0) 75%
+    circle at 30% 30%,
+    rgba(255, 250, 238, 0.85) 0%,
+    rgba(244, 226, 194, 0.35) 48%,
+    rgba(244, 226, 194, 0) 76%
   );
-  filter: blur(12px);
+  filter: blur(14px);
   pointer-events: none;
   z-index: 0;
 }
@@ -36,16 +36,16 @@
 .globe-stage::after {
   content: '';
   position: absolute;
-  bottom: 4%;
+  bottom: 3%;
   left: 16%;
   right: 16%;
   height: 11%;
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(59, 50, 43, 0.24) 0%,
-    rgba(59, 50, 43, 0.07) 52%,
-    rgba(59, 50, 43, 0) 76%
+    rgba(36, 30, 24, 0.24) 0%,
+    rgba(36, 30, 24, 0.08) 52%,
+    rgba(36, 30, 24, 0) 76%
   );
   filter: blur(8px);
   pointer-events: none;
@@ -55,10 +55,79 @@
 .globe-webgl-mount {
   position: relative;
   z-index: 1;
-  width: 125%;
-  height: 125%;
+  width: 100%;
+  height: 100%;
 }
 
 .globe-webgl-mount canvas {
   outline: none;
+}
+
+/* Crisp Country Marker Badges */
+.globe-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transform: translate(-50%, -100%);
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(36, 30, 24, 0.88);
+  border: 1px solid rgba(230, 201, 153, 0.5);
+  color: #faf7f1;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.25s ease,
+    transform 0.2s ease;
+}
+
+.globe-pin:hover {
+  background: var(--accent-terracotta);
+  border-color: #fff4dc;
+}
+
+.globe-pin.is-origin {
+  background: var(--accent-terracotta);
+  border-color: #fff4dc;
+  cursor: default;
+}
+
+.globe-pin.is-active {
+  background: #d96f3a;
+  border-color: #fff6e4;
+  transform: translate(-50%, -108%) scale(1.08);
+}
+
+.globe-pin.is-dimmed {
+  opacity: 0.45;
+}
+
+.globe-pin-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffd793;
+  flex-shrink: 0;
+}
+
+.globe-pin.is-origin .globe-pin-dot {
+  background: #fff8e8;
+}
+
+.globe-tooltip {
+  padding: 0.28rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(36, 30, 24, 0.92);
+  border: 1px solid rgba(184, 138, 82, 0.5);
+  color: #faf7f1;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
 }

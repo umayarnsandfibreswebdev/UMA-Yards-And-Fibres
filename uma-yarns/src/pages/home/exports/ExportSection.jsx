@@ -33,7 +33,10 @@ export default function ExportSection() {
         </header>
 
         <div className="exports-stage">
-          <ExportGlobeCanvas selectedId={selectedId} />
+          <ExportGlobeCanvas
+            selectedId={selectedId}
+            onSelectMarket={handleToggleMarket}
+          />
 
           <div className="exports-copy-col">
             <h3 className="exports-subhead">
