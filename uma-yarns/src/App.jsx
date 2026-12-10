@@ -12,7 +12,6 @@ export default function App() {
     window.location.hash.startsWith('#products') ? 'products' : 'home'
   );
   const [selectedCategory, setSelectedCategory] = useState('fiber');
-  const [selectedProduct, setSelectedProduct] = useState(null);
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -20,7 +19,6 @@ export default function App() {
       if (hash.startsWith('#products')) {
         const parts = hash.replace('#products', '').split('/').filter(Boolean);
         if (parts[0]) setSelectedCategory(parts[0]);
-        setSelectedProduct(parts[1] || null);
         setView('products');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
@@ -33,13 +31,10 @@ export default function App() {
     return () => window.removeEventListener('hashchange', syncFromHash);
   }, []);
 
-  const navigateToProducts = (categoryId = 'fiber', productId = null) => {
+  const navigateToProducts = (categoryId = 'fiber') => {
     setSelectedCategory(categoryId);
-    setSelectedProduct(productId);
     setView('products');
-    window.location.hash = productId
-      ? `#products/${categoryId}/${productId}`
-      : `#products/${categoryId}`;
+    window.location.hash = `#products/${categoryId}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -90,7 +85,6 @@ export default function App() {
         {view === 'products' ? (
           <ProductsPage
             initialCategoryId={selectedCategory}
-            initialProductId={selectedProduct}
             onNavigateHome={navigateToHome}
             onEnquireProduct={handleEnquireProduct}
           />

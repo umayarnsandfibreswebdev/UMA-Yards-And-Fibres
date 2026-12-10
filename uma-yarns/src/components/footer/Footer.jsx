@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUp, MapPin, Ship, ShieldCheck, Layers } from 'lucide-react';
+import { ArrowUp, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import './Footer.css';
 
 const CERTIFICATIONS = [
@@ -64,9 +64,11 @@ export default function Footer({ onOpenEnquiry }) {
           {/* Col 1: Brand Colophon & Certifications */}
           <div className="uma-footer-col uma-footer-brand-col">
             <div className="uma-footer-brand-lockup">
-              <span className="uma-footer-monogram" aria-hidden="true">
-                U
-              </span>
+              <img
+                src="/uma-logo.webp"
+                alt="UMA Yarns & Fibres"
+                className="uma-footer-logo"
+              />
               <div>
                 <div className="uma-footer-brand-name">UMA Yarns &amp; Fibres</div>
                 <div className="uma-footer-brand-tag">
@@ -115,32 +117,71 @@ export default function Footer({ onOpenEnquiry }) {
             </div>
           </div>
 
-          {/* Col 2: Mill & Export Logistics Desk */}
+          {/* Col 2: Contact Details */}
           <div className="uma-footer-col">
-            <h3 className="uma-footer-col-heading">Mill &amp; Dispatch</h3>
+            <h3 className="uma-footer-col-heading">Contact Us</h3>
             <dl className="uma-footer-desk-list">
               <div className="uma-footer-desk-item">
                 <dt>
-                  <MapPin size={14} aria-hidden="true" />
-                  <span>Spinning &amp; Weaving Hub</span>
+                  <Phone size={14} aria-hidden="true" />
+                  <span>Phone</span>
                 </dt>
-                <dd>Coimbatore, Tamil Nadu, India · 11.0168° N, 76.9558° E</dd>
+                <dd>
+                  <a href="tel:+919600718522" className="uma-footer-contact-link">
+                    +91 96007 18522
+                  </a>
+                </dd>
               </div>
 
               <div className="uma-footer-desk-item">
                 <dt>
-                  <Ship size={14} aria-hidden="true" />
-                  <span>Export Gateways</span>
+                  <Mail size={14} aria-hidden="true" />
+                  <span>Email</span>
                 </dt>
-                <dd>Tuticorin &amp; Chennai Sea Ports · Air Freight (FCL / LCL)</dd>
+                <dd className="uma-footer-mail-list">
+                  <a
+                    href="mailto:Gautham@umayarnsandfibres.com"
+                    className="uma-footer-contact-link"
+                  >
+                    gautham@umayarnsandfibres.com
+                  </a>
+                  <a
+                    href="mailto:Umayarnsandfibres@gmail.com"
+                    className="uma-footer-contact-link"
+                  >
+                    umayarnsandfibres@gmail.com
+                  </a>
+                  <a
+                    href="mailto:Umatextilesindia@gmail.com"
+                    className="uma-footer-contact-link"
+                  >
+                    umatextilesindia@gmail.com
+                  </a>
+                </dd>
               </div>
 
               <div className="uma-footer-desk-item">
-                <dt>
-                  <Layers size={14} aria-hidden="true" />
-                  <span>Monthly Capacity</span>
-                </dt>
-                <dd>50,000+ Metres Woven · 80% Export Share · ASTM 4-Point QA</dd>
+                
+                <dd>
+                  <div className="uma-footer-map-wrap">
+                    <iframe
+                      title="Uma Yarns and Fibres Unit Location"
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3915.4117359649063!2d76.93680177498204!3d11.082659953470731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8f7bcf7e529f9%3A0x378c886336e41f26!2sUma%20Yarns%20and%20Fibres!5e0!3m2!1sen!2sin!4v1796914957414!5m2!1sen!2sin"
+                      className="uma-footer-map"
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
+                  </div>
+                  <a
+                    href="https://maps.app.goo.gl/tybVJ3AzRNeucAmh8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="uma-footer-map-link"
+                  >
+                    Open in Google Maps →
+                  </a>
+                </dd>
               </div>
             </dl>
 

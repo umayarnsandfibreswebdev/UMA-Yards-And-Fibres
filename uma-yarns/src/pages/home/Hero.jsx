@@ -131,7 +131,7 @@ const INITIAL_ENQUIRY = {
   requirements: '',
 };
 
-export default function Hero() {
+export default function Hero({ onOpenProducts }) {
   const [photoVisible, setPhotoVisible] = useState(true);
   const [canvasFallbackSrc, setCanvasFallbackSrc] = useState('');
 
@@ -358,7 +358,19 @@ export default function Hero() {
         <nav aria-label="Primary Navigation">
           <ul className="hero-nav-links">
             <li><a href="#heritage">Heritage</a></li>
-            <li><a href="#materials">Materials</a></li>
+            <li>
+              <a
+                href="#products"
+                onClick={(e) => {
+                  if (typeof onOpenProducts === 'function') {
+                    e.preventDefault();
+                    onOpenProducts();
+                  }
+                }}
+              >
+                Products
+              </a>
+            </li>
             <li><a href="#process">Spinning Process</a></li>
             <li><a href="#exports">Global Exports</a></li>
             <li><a href="#contact">Contact</a></li>

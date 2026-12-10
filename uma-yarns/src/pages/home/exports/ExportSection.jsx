@@ -21,10 +21,7 @@ export default function ExportSection() {
       <div className="exports-inner">
         <header className="exports-header">
           <div>
-            <div className="exports-kicker">
-              <span>Global Presence</span>
-              <span className="exports-kicker-line" aria-hidden="true" />
-            </div>
+            
             <h2 className="exports-headline">
               Where We <em>Supply &amp; Export.</em>
             </h2>

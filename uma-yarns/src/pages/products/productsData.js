@@ -3,16 +3,25 @@ export const PRODUCT_CATEGORIES = [
     id: 'fiber',
     number: '01',
     name: 'Fiber',
+    divisionTitle: 'Raw, Regenerated & Bast Fibres',
     tagline: 'Raw, Regenerated & Natural Bast Fibres',
     description:
-      'Carefully graded virgin, regenerated, and bast fibres prepared for open-end and ring-spinning mills across India and international textile hubs.',
-    heroImage: '/prod-fibres.png',
+      'Carefully graded virgin, regenerated, and cottonized bast fibres prepared for open-end and ring-spinning mills worldwide.',
+    heroImage: '/products/recycled-100-cotton.jpg',
+    subFilters: [
+      { id: 'all', label: 'All Fibres' },
+      { id: 'regenerated', label: 'Regenerated & Recycled' },
+      { id: 'bast-cellulosic', label: 'Natural Bast & Bamboo' },
+    ],
     products: [
       {
         id: 'recycled-100-cotton',
         name: 'Recycled 100% Cotton',
+        subFilter: 'regenerated',
         subtitle: 'Regenerated Break-Comber Cotton Fibre',
-        image: '/prod-fibres.png',
+        image: '/products/recycled-100-cotton.jpg',
+        pills: ['GRS Certified', 'Pre-Consumer', '1%–2% Low Trash'],
+        specLine: '100% Ring-Frame Waste · Bales 100 – 120 kg · OE Spinning Ready',
         certifications: ['GRS Certified', 'Pre-Consumer Cotton'],
         summary:
           '100% Cotton Break Comber—also known as Regenerated or Recycled Cotton Fiber—is produced from ring-frame cotton yarn waste and engineered as a clean, uniform raw material for open-end spinning mills producing coarse-count yarns.',
@@ -32,8 +41,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'recycled-100-viscose',
         name: 'Recycled 100% Viscose',
+        subFilter: 'regenerated',
         subtitle: 'Regenerated Cellulosic Spinning Fibre',
-        image: '/prod-fibres.png',
+        image: '/products/recycled-100-viscose.jpg',
+        pills: ['GRS Certified', '1.2 – 1.5 Denier', 'OEKO-TEX Std 100'],
+        specLine: '38 – 44 mm Staple · Soft Lustre · Ring & Rotor Blending',
         certifications: ['GRS Certified', 'OEKO-TEX Standard 100'],
         summary:
           'Cleanly opened regenerated viscose fibre offering soft hand-feel, reliable lustre, and smooth blending performance with cotton or polyester in ring and rotor spinning.',
@@ -53,8 +65,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'hemp-fiber',
         name: 'Hemp Fiber',
+        subFilter: 'bast-cellulosic',
         subtitle: 'Cottonized Natural Bast Fibre',
-        image: '/prod-fibres.png',
+        image: '/products/hemp-fiber.jpg',
+        pills: ['Cottonized Bast', '35 – 40 mm UHML', '38–40 G/Tex'],
+        specLine: '100% Degummed Hemp · Short-Staple Compatible · Antimicrobial',
         certifications: ['Organic Cultivation', 'OEKO-TEX Standard 100'],
         summary:
           'Degummed and cottonized natural hemp fibre prized for high tensile strength, natural breathability, and antimicrobial durability in sustainable yarn spinning.',
@@ -74,8 +89,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'polyester-break-comber',
         name: 'Polyester Break Comber',
+        subFilter: 'regenerated',
         subtitle: 'Recycled Polyester Spinning Fibre',
-        image: '/prod-fibres.png',
+        image: '/products/polyester-break-comber.jpg',
+        pills: ['GRS Certified', '1.2 – 1.4 Denier', 'High Tenacity'],
+        specLine: '38 – 44 mm Staple · Semi-Dull & Optic White · Low Nep Grade',
         certifications: ['GRS Certified', 'Global Recycled Standard'],
         summary:
           'Uniform recycled polyester fibre processed for high tenacity and low nep levels, designed for PC blended yarns, sewing threads, and technical textiles.',
@@ -95,8 +113,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'bamboo-fiber',
         name: 'Bamboo Fiber',
+        subFilter: 'bast-cellulosic',
         subtitle: 'Regenerated Bamboo Cellulosic Fibre',
-        image: '/prod-fibres.png',
+        image: '/products/bamboo-fiber.jpg',
+        pills: ['OCS / FSC Sourced', '1.2 – 1.5 Denier', '11%–13% Regain'],
+        specLine: '38 mm Staple · Natural Moisture Absorbency · Towels & Knits',
         certifications: ['OCS / FSC Sourced', 'OEKO-TEX Standard 100'],
         summary:
           'Silky, breathable bamboo fibre delivering natural moisture wicking and a cool drape for luxury innerwear, loungewear, and sustainable towelling.',
@@ -119,16 +140,25 @@ export const PRODUCT_CATEGORIES = [
     id: 'yarns',
     number: '02',
     name: 'Yarns',
+    divisionTitle: 'Ring-Spun, Vortex & Natural Blend Yarns',
     tagline: 'Ring-Spun, Compact, Vortex & Natural Blend Yarns',
     description:
       'Precision-spun greige and cellulosic yarns tested on Uster standards for weaving, circular knitting, flat knitting, and technical end-uses.',
-    heroImage: '/prod-yarns.png',
+    heroImage: '/products/greige-cotton-yarn.jpg',
+    subFilters: [
+      { id: 'all', label: 'All Yarns' },
+      { id: 'cotton-blends', label: 'Cotton & Blended Yarns' },
+      { id: 'cellulosic-bast', label: 'Cellulosic & Natural Bast' },
+    ],
     products: [
       {
         id: 'greige-cotton-yarn',
         name: 'Greige Cotton Yarn',
+        subFilter: 'cotton-blends',
         subtitle: 'Carded, Combed, Compact & Open-End Cotton Yarns',
-        image: '/prod-yarns.png',
+        image: '/products/greige-cotton-yarn.jpg',
+        pills: ['GOTS & BCI Cotton', 'Uster Cleared', 'Ne 1/6 – 1/120'],
+        specLine: 'CSP 2000 – 3300 · Single & Multifold · 1.89 kg Cones',
         certifications: ['BCI Cotton', 'GOTS Organic', 'OCS Certified'],
         summary:
           'High-tenacity greige cotton yarns spun from select long-staple Indian and imported cottons, engineered for low hairiness and superior weaving and knitting efficiency.',
@@ -148,8 +178,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'viscose-yarns',
         name: 'Viscose Yarns',
+        subFilter: 'cellulosic-bast',
         subtitle: 'Birla Viscose, Lenzing Ecovero & Micro Modal Yarns',
-        image: '/prod-yarns.png',
+        image: '/products/viscose-yarns.jpg',
+        pills: ['Lenzing & Birla', 'Ring & Vortex MVS', 'Ne 16/1 – 60/1'],
+        specLine: 'Ecovero & Micro Modal · Low Pilling · Palletized Export Cones',
         certifications: ['Lenzing / Birla Sourced', 'OEKO-TEX Standard 100'],
         summary:
           'Manufactured from premium cellulosic fibres to pass strict industry quality tests, our viscose yarns offer high tensile strength, low shrinkage, and luminous drape across ring and vortex spinning.',
@@ -169,8 +202,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'polyester-yarn',
         name: 'Polyester Yarn',
+        subFilter: 'cotton-blends',
         subtitle: '100% Spun Polyester & Poly-Cotton (PC) Blended Yarns',
-        image: '/prod-yarns.png',
+        image: '/products/polyester-yarn.jpg',
+        pills: ['Virgin & GRS', 'TFO Doubled', 'Ne 10/1 – 60/1'],
+        specLine: '100% Poly & PC 65:35 / 60:40 / 52:48 · Auto-Cone Spliced',
         certifications: ['GRS Recycled Option', 'OEKO-TEX Standard 100'],
         summary:
           'Durable 100% spun polyester and intimate poly-cotton blended yarns engineered for uniform strength, colourfastness, and high-loom productivity.',
@@ -190,8 +226,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'hemp-yarn',
         name: 'Hemp Yarn',
+        subFilter: 'cellulosic-bast',
         subtitle: '100% Hemp & Cotton-Hemp Sustainable Yarns',
-        image: '/prod-yarns.png',
+        image: '/products/hemp-yarn.jpg',
+        pills: ['Organic Bast', '55/45 & 30/70 Blend', 'Ne 8/1 – 30/1'],
+        specLine: 'Natural Slub Texture · High Wet Strength · Denim & Resortwear',
         certifications: ['Organic Hemp', 'OEKO-TEX Standard 100'],
         summary:
           'Natural bast hemp yarns spun pure or blended with organic cotton for artisanal texture, high durability, and breathable all-season apparel.',
@@ -211,8 +250,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'linen-yarn',
         name: 'Linen Yarn',
+        subFilter: 'cellulosic-bast',
         subtitle: '100% Flax Linen & Cotton-Linen Blended Yarns',
-        image: '/prod-yarns.png',
+        image: '/products/linen-yarn.jpg',
+        pills: ['European Flax', '25 – 60 Lea', 'Ne 10/1 – 40/1'],
+        specLine: '100% Linen & 55/45 Cotton-Linen · Warp Sizing & Weft Ready',
         certifications: ['European Flax Sourced', 'OEKO-TEX Standard 100'],
         summary:
           'Crisp, cool-touch linen and cotton-linen yarns spun for fine shirting, summer tailoring, and elevated home textiles.',
@@ -232,8 +274,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'bamboo-yarn',
         name: 'Bamboo Yarn',
+        subFilter: 'cellulosic-bast',
         subtitle: '100% Bamboo & Bamboo-Cotton Combed Yarns',
-        image: '/prod-yarns.png',
+        image: '/products/bamboo-yarn.jpg',
+        pills: ['OCS Certified', 'Low Hairiness', 'Ne 16/1 – 60/1'],
+        specLine: 'Single & 2-Ply · 70/30 Bamboo-Cotton · Fine Gauge Circular Knit',
         certifications: ['OCS Certified', 'OEKO-TEX Standard 100'],
         summary:
           'Ultra-soft, breathable bamboo yarns with natural thermal regulation and silky drape for premium knitwear, shirting, and luxury bath linens.',
@@ -256,16 +301,26 @@ export const PRODUCT_CATEGORIES = [
     id: 'fabrics',
     number: '03',
     name: 'Fabrics',
+    divisionTitle: 'Woven, Greige & Knitted Fabrics',
     tagline: 'Woven Greige, Yarn-Dyed & Circular Knitted Fabrics',
     description:
-      'Loomstate greige, yarn-dyed checks and stripes, stretch twills, and circular knits inspected to 4-point international standards.',
-    heroImage: '/prod-fabrics.png',
+      'Loomstate industrial greige, stretch twills, and circular knits inspected to 4-point international standards.',
+    heroImage: '/products/100-cotton-greige.jpg',
+    subFilters: [
+      { id: 'all', label: 'All Fabrics' },
+      { id: 'woven-greige', label: 'Woven Greige & Stretch' },
+      { id: 'knitted', label: 'Circular Knitted Fabrics' },
+      { id: 'yarn-dyed-dobby', label: 'Yarn-Dyed & Dobby Weaves' },
+    ],
     products: [
       {
         id: '100-cotton-greige',
         name: '100% Cotton Greige',
+        subFilter: 'woven-greige',
         subtitle: 'Airjet & Rapier Woven Loomstate Cotton Fabrics',
-        image: '/prod-fabrics.png',
+        image: '/products/100-cotton-greige.jpg',
+        pills: ['Airjet & Rapier', '4-Point Inspected', '90 – 340 GSM'],
+        specLine: 'Ne 20s – 80s · Width 44" to 118" · Capacity 50,000m/mo',
         certifications: ['BCI Cotton', 'GOTS Organic', '4-Point Inspected'],
         summary:
           'Precision-woven 100% cotton greige fabrics in plain, poplin, twill, sateen, and canvas constructions ready for bleaching, dyeing, or rotary/digital printing.',
@@ -285,8 +340,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: '100-polyester-greige',
         name: '100% Polyester Greige',
+        subFilter: 'woven-greige',
         subtitle: 'Spun & Filament Greige Woven Fabrics',
-        image: '/prod-fabrics.png',
+        image: '/products/100-polyester-greige.jpg',
+        pills: ['Spun & Filament', '4-Point Graded', '100 – 280 GSM'],
+        specLine: 'Twill & Gabardine · Width 58" to 63" · Uniform Workwear',
         certifications: ['GRS Recycled Option', '4-Point Inspected'],
         summary:
           'Dimensionally stable 100% polyester greige fabrics engineered for high tensile strength, crisp pleat retention, and uniform disperse dyeing.',
@@ -306,8 +364,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'knitted-fabrics',
         name: 'Knitted Fabrics',
+        subFilter: 'knitted',
         subtitle: 'Single Jersey, Airtex/Pique, Loop Knit & Interlock',
-        image: '/prod-fabrics.png',
+        image: '/products/knitted-fabrics.jpg',
+        pills: ['Single Jersey & Pique', '145 – 300 GSM', 'Bio-Washed'],
+        specLine: '20s – 40s Combed Cotton & Bamboo Blends · Dia 28/30/32',
         certifications: ['GOTS Organic', 'BCI Cotton', 'OEKO-TEX Standard 100'],
         summary:
           'Circular knitted fabrics produced across organic combed cotton, cotton-polyester, bamboo, hemp blends, and Lenzing/Birla viscose in open-width or tubular form.',
@@ -327,8 +388,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'linen-grey-fabrics',
         name: 'Linen Grey Fabrics',
+        subFilter: 'woven-greige',
         subtitle: '100% Linen & Cotton-Linen Loomstate Fabrics',
-        image: '/prod-fabrics.png',
+        image: '/products/linen-grey-fabrics.jpg',
+        pills: ['European Flax', '4-Point Inspected', '130 – 240 GSM'],
+        specLine: '25 – 60 Lea Plain & Slub · Width 58" to 63" · Cotton-Linen Blends',
         certifications: ['European Flax Sourced', '4-Point Inspected'],
         summary:
           'Breathable 100% linen and cotton-linen greige fabrics woven with natural slub character for shirting, resortwear, trousers, and drapery.',
@@ -348,8 +412,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'lycra-greige-fabrics',
         name: 'Lycra Greige Fabrics',
+        subFilter: 'woven-greige',
         subtitle: 'Cotton-Elastane Stretch Poplin, Twill & Sateen',
-        image: '/prod-fabrics.png',
+        image: '/products/lycra-greige-fabrics.jpg',
+        pills: ['Cotton-Lycra Stretch', '97% Cotton / 3% Lycra', 'Weft Stretch'],
+        specLine: 'Poplin, Twill & Sateen · 140 – 290 GSM · Low Shrinkage',
         certifications: ['BCI Cotton', '4-Point Inspected'],
         summary:
           'Core-spun cotton-lycra greige fabrics engineered for balanced weft stretch, crisp recovery, and tailored comfort in chinos, shirts, and dresses.',
@@ -369,8 +436,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'nylon-grey-fabric',
         name: 'Nylon Grey Fabric',
+        subFilter: 'woven-greige',
         subtitle: 'High-Tenacity Nylon & Nylon-Cotton Greige',
-        image: '/prod-fabrics.png',
+        image: '/products/nylon-grey-fabric.jpg',
+        pills: ['NyCo & 100% Nylon', 'Ripstop & Taffeta', '75 – 220 GSM'],
+        specLine: 'Width 58" – 62" · High Tear Strength · DWR Coating Ready',
         certifications: ['OEKO-TEX Standard 100', '4-Point Inspected'],
         summary:
           'Lightweight, abrasion-resistant nylon and nylon-cotton greige fabrics designed for outerwear, activewear, technical shells, and utility gear.',
@@ -390,8 +460,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'yarn-dyed-fabric',
         name: 'Yarn Dyed Fabric',
+        subFilter: 'yarn-dyed-dobby',
         subtitle: 'Checks, Stripes, Chambrays, Seersucker & Dobby',
-        image: '/prod-fabrics.png',
+        image: '/products/yarn-dyed-fabric.jpg',
+        pills: ['Vat & Reactive Dyed', 'Checks & Stripes', 'Sanforized'],
+        specLine: 'Ne 30/1 – 80/2 Combed Cotton · 110 – 210 GSM',
         certifications: ['AZO-Free Vat/Reactive Dyes', 'BCI / GOTS'],
         summary:
           'Crisp yarn-dyed shirtings and bottomweights woven from reactive- and vat-dyed combed cotton and linen blends for lasting colour vibrancy.',
@@ -411,8 +484,11 @@ export const PRODUCT_CATEGORIES = [
       {
         id: '100-bamboo-fabrics',
         name: '100% Bamboo Fabrics',
+        subFilter: 'yarn-dyed-dobby',
         subtitle: 'Woven & Knitted Pure Bamboo & Bamboo-Cotton Textiles',
-        image: '/prod-fabrics.png',
+        image: '/products/100-bamboo-fabrics.jpg',
+        pills: ['OCS Certified', 'Bio-Softened', '115 – 220 GSM'],
+        specLine: 'Poplin, Twill & Sateen · Width 58" – 63" · 4-Point Inspected',
         certifications: ['OCS Certified', 'OEKO-TEX Standard 100'],
         summary:
           'Luxuriously soft 100% bamboo woven and knitted fabrics offering natural breathability, silky fluid drape, and cool comfort.',
@@ -435,16 +511,19 @@ export const PRODUCT_CATEGORIES = [
     id: 'towels',
     number: '04',
     name: 'Towels',
+    divisionTitle: 'Hospitality & Terry Towel Programs',
     tagline: 'Hospitality, Retail & Kitchen Terry Collections',
     description:
       'High-absorbency terry, waffle, and dobby-border towels crafted in organic cotton, bamboo, and EcoVero blends for hotels, spas, and retail brands.',
-    heroImage: '/prod-towels.png',
+    heroImage: '/products/varieties-of-towels.jpg',
     products: [
       {
         id: 'varieties-of-towels',
         name: 'Varieties Of Towels',
         subtitle: 'Bath, Beach, Hand, Face & Kitchen/Tea Towel Programs',
-        image: '/prod-towels.png',
+        image: '/products/varieties-of-towels.jpg',
+        pills: ['350 – 650 GSM', 'Ring-Spun Pile', 'GOTS & OEKO-TEX'],
+        specLine: 'Bath, Beach, Hand & Tea Towels · 12s – 2/40s Pile · Custom Jacquard',
         certifications: ['GOTS Organic', 'OEKO-TEX Standard 100', 'Fair-Trade Option'],
         summary:
           'Complete terry and flat-weave towelling collections woven with ring-spun zero-twist, combed cotton, bamboo, and EcoVero yarns for plush absorbency and commercial wash durability.',
@@ -467,16 +546,19 @@ export const PRODUCT_CATEGORIES = [
     id: 'garments',
     number: '05',
     name: 'Garments',
+    divisionTitle: 'OEM & Export Apparel Manufacturing',
     tagline: 'Export-Compliant Essential Apparel & Workwear',
     description:
       'Vertically integrated cut-and-sew production utilizing our in-house yarn-dyed, linen-blend, and heavy twill fabrics under international social compliance.',
-    heroImage: '/prod-garments.png',
+    heroImage: '/products/loungewear-essentials.jpg',
     products: [
       {
         id: 'loungewear-essentials',
         name: 'Boxer Shorts, Pajamas, Kurtas & Aprons',
         subtitle: 'Private-Label Woven & Knit Apparel Manufacturing',
-        image: '/prod-garments.png',
+        image: '/products/loungewear-essentials.jpg',
+        pills: ['OEM Private Label', 'AQL 2.5 QA', 'GOTS / BCI Options'],
+        specLine: 'Combed Poplin, Linen-Cotton & Twill · Custom Trim & Packaging',
         certifications: ['Social Compliance Audited', 'GOTS / BCI Options'],
         summary:
           'Export-grade stitched garments crafted directly from our Coimbatore woven and knitted fabrics, offering private-label OEM manufacturing with full size-set grading and needle-detected packing.',

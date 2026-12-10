@@ -73,9 +73,7 @@ export default function MakingProcess() {
         <div className="making-sticky">
           <header className="making-section-header">
             <div className="making-kicker">
-              <span>Spinning &amp; Weaving Process</span>
-              <span className="making-kicker-line" aria-hidden="true" />
-            </div>
+              </div>
             <h2 className="making-headline">
               From Raw Bale <em>to Export Loom.</em>
             </h2>

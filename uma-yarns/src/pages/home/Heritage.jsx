@@ -199,21 +199,7 @@ export default function Heritage() {
     >
       <div className="heritage-inner">
         {/* Top Architectural Spun-Thread Divider */}
-        <div className="heritage-top-bar">
-          <span className="heritage-kicker">01 · Mill Heritage &amp; Manufacturing</span>
-          <svg
-            className="heritage-thread-svg"
-            viewBox="0 0 900 14"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              className="heritage-thread-path"
-              d="M 0 7 Q 225 1, 450 7 T 900 7"
-            />
-          </svg>
-          <span className="heritage-coords">11.0168° N · 76.9558° E · COIMBATORE</span>
-        </div>
+        
 
         {/* Asymmetric Editorial Content + Architectural Mill Frame */}
         <div className="heritage-grid">
