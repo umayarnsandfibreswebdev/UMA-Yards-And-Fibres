@@ -1,17 +1,29 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { PRODUCT_CATEGORIES } from './productsData';
+import UmaRotatingLogo from '../../components/logo/UmaRotatingLogo';
 import './ProductsPage.css';
 
 export default function ProductsPage({
   initialCategoryId = 'fiber',
   initialProductId = null,
+  onSelectRoute,
   onNavigateHome,
   onEnquireProduct,
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
   const [activeCategoryId, setActiveCategoryId] = useState(initialCategoryId);
   const [activeSubFilter, setActiveSubFilter] = useState('all');
-  const [selectedDetail, setSelectedDetail] = useState(null);
+  const [selectedDetail, setSelectedDetail] = useState(() => {
+    if (!initialProductId) return null;
+    const cat =
+      PRODUCT_CATEGORIES.find((c) => c.id === initialCategoryId) ||
+      PRODUCT_CATEGORIES[0];
+    const prod = cat.products.find((p) => p.id === initialProductId);
+    return prod ? { category: cat, product: prod } : null;
+  });
   const [prevInitialCat, setPrevInitialCat] = useState(initialCategoryId);
+  const [prevInitialProd, setPrevInitialProd] = useState(initialProductId);
 
   if (prevInitialCat !== initialCategoryId) {
     setPrevInitialCat(initialCategoryId);
@@ -26,13 +38,15 @@ export default function ProductsPage({
     PRODUCT_CATEGORIES.find((c) => c.id === activeCategoryId) ||
     PRODUCT_CATEGORIES[0];
 
-  useEffect(() => {
-    if (!initialProductId) return;
-    const found = activeCategory.products.find((p) => p.id === initialProductId);
-    if (found) {
-      setSelectedDetail({ category: activeCategory, product: found });
+  if (prevInitialProd !== initialProductId) {
+    setPrevInitialProd(initialProductId);
+    if (!initialProductId) {
+      setSelectedDetail(null);
+    } else {
+      const found = activeCategory.products.find((p) => p.id === initialProductId);
+      setSelectedDetail(found ? { category: activeCategory, product: found } : null);
     }
-  }, [initialProductId, activeCategory]);
+  }
 
   useEffect(() => {
     if (!selectedDetail) return;
@@ -63,28 +77,53 @@ export default function ProductsPage({
     setActiveCategoryId(cat.id);
     setActiveSubFilter('all');
     setSelectedDetail(null);
-    if (typeof window !== 'undefined') {
-      window.location.hash = `#products/${cat.id}`;
+    if (onSelectRoute) {
+      onSelectRoute(cat.id, null);
+    } else if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', `/products/${cat.id}`);
     }
   };
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onPointerDown = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
+
   const handleGoToHomeSection = (sectionId) => {
+    setMenuOpen(false);
     setSelectedDetail(null);
-    if (onNavigateHome) onNavigateHome();
-    if (sectionId) {
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
-    }
+    if (onNavigateHome) onNavigateHome(sectionId);
   };
 
   const handleOpenSpecs = (prod) => {
     setSelectedDetail({ category: activeCategory, product: prod });
+    if (onSelectRoute) {
+      onSelectRoute(activeCategory.id, prod.id);
+    } else if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', `/products/${activeCategory.id}/${prod.id}`);
+    }
   };
 
   const handleCloseSpecs = () => {
     setSelectedDetail(null);
+    if (onSelectRoute) {
+      onSelectRoute(activeCategory.id, null);
+    } else if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', `/products/${activeCategory.id}`);
+    }
   };
 
   const detailProduct = selectedDetail?.product;
@@ -95,61 +134,98 @@ export default function ProductsPage({
       {/* Top Fixed Navbar */}
       <header className="prod-navbar">
         <div className="prod-navbar-inner">
+          <div className="prod-menu-wrap" ref={menuRef}>
+            <button
+              type="button"
+              className="prod-menu-btn"
+              aria-expanded={menuOpen}
+              aria-haspopup="true"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                {menuOpen ? (
+                  <>
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                  </>
+                ) : (
+                  <>
+                    <line x1="4" y1="7" x2="20" y2="7" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="17" x2="20" y2="17" />
+                  </>
+                )}
+              </svg>
+              <span className="prod-menu-label">Menu</span>
+            </button>
+
+            {menuOpen && (
+              <nav className="prod-menu-dropdown" aria-label="Primary Navigation">
+                <button
+                  type="button"
+                  className="prod-menu-item"
+                  onClick={() => handleGoToHomeSection('top')}
+                >
+                  Home
+                </button>
+                <button
+                  type="button"
+                  className="prod-menu-item"
+                  onClick={() => handleGoToHomeSection('heritage')}
+                >
+                  Heritage
+                </button>
+                <button
+                  type="button"
+                  className="prod-menu-item is-active"
+                  aria-current="page"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Products
+                </button>
+                <button
+                  type="button"
+                  className="prod-menu-item"
+                  onClick={() => handleGoToHomeSection('process')}
+                >
+                  Spinning Process
+                </button>
+                <button
+                  type="button"
+                  className="prod-menu-item"
+                  onClick={() => handleGoToHomeSection('exports')}
+                >
+                  Global Exports
+                </button>
+                <button
+                  type="button"
+                  className="prod-menu-item"
+                  onClick={() => handleGoToHomeSection('contact')}
+                >
+                  Contact
+                </button>
+              </nav>
+            )}
+          </div>
+
           <button
             type="button"
             className="prod-nav-brand"
+            aria-label="UMA Yarns & Fibres home"
             onClick={() => handleGoToHomeSection('top')}
           >
-            <img
-              src="/uma-logo.webp"
-              alt="Uma Yarns & Fibres"
-              className="prod-nav-logo"
-            />
-            <div className="prod-nav-brand-text">
-              <span className="prod-nav-title">UMA</span>
-              <span className="prod-nav-sub">
-                YARNS &amp; FIBRES · COIMBATORE
-              </span>
-            </div>
+            <UmaRotatingLogo />
           </button>
-
-          <nav className="prod-nav-links" aria-label="Primary Navigation">
-            <button
-              type="button"
-              className="prod-nav-link"
-              onClick={() => handleGoToHomeSection('top')}
-            >
-              Home
-            </button>
-            <button
-              type="button"
-              className="prod-nav-link"
-              onClick={() => handleGoToHomeSection('heritage')}
-            >
-              Heritage
-            </button>
-            <button
-              type="button"
-              className="prod-nav-link is-active"
-              aria-current="page"
-            >
-              Products
-            </button>
-            <button
-              type="button"
-              className="prod-nav-link"
-              onClick={() => handleGoToHomeSection('process')}
-            >
-              Process
-            </button>
-            <button
-              type="button"
-              className="prod-nav-link"
-              onClick={() => handleGoToHomeSection('exports')}
-            >
-              Exports
-            </button>
-          </nav>
 
           <button
             type="button"
@@ -164,7 +240,7 @@ export default function ProductsPage({
               })
             }
           >
-            Enquire Mill Lot
+            Business Enquiry
           </button>
         </div>
       </header>
@@ -217,33 +293,6 @@ export default function ProductsPage({
           </h1>
           <p className="prod-division-subtitle">{activeCategory.description}</p>
         </header>
-
-        {/* Bracketed Sub-Filter Tabs for Multi-Product Divisions */}
-        {subFilters.length > 0 && (
-          <div
-            className="prod-subfilter-row"
-            role="tablist"
-            aria-label={`Filter ${activeCategory.name}`}
-          >
-            {subFilters.map((filter) => {
-              const isSelected = activeSubFilter === filter.id;
-              return (
-                <button
-                  key={filter.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  className={`prod-subfilter-btn${
-                    isSelected ? ' is-active' : ''
-                  }`}
-                  onClick={() => setActiveSubFilter(filter.id)}
-                >
-                  [ {filter.label} ]
-                </button>
-              );
-            })}
-          </div>
-        )}
 
         {/* 2-Column Horizontal Product Cards Grid */}
         <section
@@ -417,7 +466,7 @@ export default function ProductsPage({
                       if (onEnquireProduct) onEnquireProduct(payload);
                     }}
                   >
-                    <span>Enquire Bulk Lot &amp; Swatches</span>
+                    <span>Enquire Bulk Lot</span>
                     <span aria-hidden="true">→</span>
                   </button>
                 </div>

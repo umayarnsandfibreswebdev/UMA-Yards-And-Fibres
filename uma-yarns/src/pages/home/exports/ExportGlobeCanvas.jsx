@@ -175,8 +175,8 @@ export default function ExportGlobeCanvas({ selectedId, onSelectMarket }) {
       .arcEndLng('endLng')
       .arcAltitudeAutoScale(0.36)
       .arcDashLength(0.48)
-      .arcDashGap(0.22)
-      .arcDashAnimateTime(2600)
+      .arcDashGap(0.1)
+      .arcDashAnimateTime(1600)
       .arcCurveResolution(64)
       // Crisp interactive HTML country callouts placed in open ocean space beside each country
       .htmlElementsData(COUNTRY_MARKERS)
@@ -223,9 +223,9 @@ export default function ExportGlobeCanvas({ selectedId, onSelectMarket }) {
     globe.lights([ambient, keyLight, rimLight]);
 
     const controls = globe.controls();
-    controls.enableZoom = false;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.45;
+    controls.enableZoom = true;
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 0;
 
     // Start centered on Coimbatore & Indian Ocean trade routes
     globe.pointOfView({ lat: 12, lng: 80, altitude: 1.9 }, 0);

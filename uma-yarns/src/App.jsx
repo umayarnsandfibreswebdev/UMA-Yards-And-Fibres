@@ -5,49 +5,108 @@ import ProductShowcase from './pages/home/materials/ProductShowcase';
 import ExportSection from './pages/home/exports/ExportSection';
 import MakingProcess from './pages/home/makingProcess/MakingProcess';
 import Footer from './components/footer/Footer';
+import WhatsAppFloat from './components/whatsapp/WhatsAppFloat';
 import ProductsPage from './pages/products/ProductsPage';
+import { applyRouteSeo } from './utils/seo';
+
+function parseRouteFromLocation() {
+  if (typeof window === 'undefined') {
+    return { view: 'home', categoryId: 'fiber', productId: null };
+  }
+
+  const { pathname, hash } = window.location;
+  const cleanPath = pathname.replace(/\/+$/, '') || '/';
+
+  if (cleanPath.startsWith('/products')) {
+    const parts = cleanPath.replace(/^\/products\/?/, '').split('/').filter(Boolean);
+    return {
+      view: 'products',
+      categoryId: parts[0] || 'fiber',
+      productId: parts[1] || null,
+    };
+  }
+
+  if (hash.startsWith('#products')) {
+    const parts = hash.replace('#products', '').split('/').filter(Boolean);
+    const categoryId = parts[0] || 'fiber';
+    const productId = parts[1] || null;
+    const targetPath = productId
+      ? `/products/${categoryId}/${productId}`
+      : `/products/${categoryId}`;
+    window.history.replaceState(null, '', targetPath);
+    return { view: 'products', categoryId, productId };
+  }
+
+  return { view: 'home', categoryId: 'fiber', productId: null };
+}
 
 export default function App() {
-  const [view, setView] = useState(() =>
-    window.location.hash.startsWith('#products') ? 'products' : 'home'
-  );
-  const [selectedCategory, setSelectedCategory] = useState('fiber');
+  const initialRoute = parseRouteFromLocation();
+  const [view, setView] = useState(initialRoute.view);
+  const [selectedCategory, setSelectedCategory] = useState(initialRoute.categoryId);
+  const [selectedProduct, setSelectedProduct] = useState(initialRoute.productId);
 
   useEffect(() => {
-    const syncFromHash = () => {
-      const hash = window.location.hash;
-      if (hash.startsWith('#products')) {
-        const parts = hash.replace('#products', '').split('/').filter(Boolean);
-        if (parts[0]) setSelectedCategory(parts[0]);
-        setView('products');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        setView('home');
-      }
+    const syncFromUrl = () => {
+      const next = parseRouteFromLocation();
+      setView(next.view);
+      setSelectedCategory(next.categoryId);
+      setSelectedProduct(next.productId);
     };
 
-    syncFromHash();
-    window.addEventListener('hashchange', syncFromHash);
-    return () => window.removeEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('hashchange', syncFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('hashchange', syncFromUrl);
+    };
   }, []);
 
-  const navigateToProducts = (categoryId = 'fiber') => {
+  useEffect(() => {
+    applyRouteSeo({
+      view,
+      categoryId: selectedCategory,
+      productId: selectedProduct,
+    });
+  }, [view, selectedCategory, selectedProduct]);
+
+  const navigateToProducts = (categoryId = 'fiber', productId = null) => {
+    const nextPath = productId
+      ? `/products/${categoryId}/${productId}`
+      : `/products/${categoryId}`;
+    const wasHome = view !== 'products';
     setSelectedCategory(categoryId);
+    setSelectedProduct(productId);
     setView('products');
-    window.location.hash = `#products/${categoryId}`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState(null, '', nextPath);
+    }
+    if (wasHome || !productId) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
-  const navigateToHome = () => {
+  const navigateToHome = (sectionId = null) => {
     setView('home');
-    window.history.replaceState(null, '', window.location.pathname);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setSelectedProduct(null);
+    if (window.location.pathname !== '/') {
+      window.history.pushState(null, '', '/');
+    }
+    if (sectionId && sectionId !== 'top') {
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleOpenEnquiry = () => {
     if (view !== 'home') {
       setView('home');
-      window.history.replaceState(null, '', window.location.pathname);
+      setSelectedProduct(null);
+      window.history.pushState(null, '', '/');
     }
     setTimeout(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -60,7 +119,8 @@ export default function App() {
   const handleEnquireProduct = (product) => {
     if (view !== 'home') {
       setView('home');
-      window.history.replaceState(null, '', window.location.pathname);
+      setSelectedProduct(null);
+      window.history.pushState(null, '', '/');
     }
     setTimeout(() => {
       const heroEl = document.getElementById('top');
@@ -85,6 +145,8 @@ export default function App() {
         {view === 'products' ? (
           <ProductsPage
             initialCategoryId={selectedCategory}
+            initialProductId={selectedProduct}
+            onSelectRoute={navigateToProducts}
             onNavigateHome={navigateToHome}
             onEnquireProduct={handleEnquireProduct}
           />
@@ -99,6 +161,7 @@ export default function App() {
         )}
       </main>
       <Footer onOpenEnquiry={handleOpenEnquiry} />
+      <WhatsAppFloat />
     </div>
   );
 }

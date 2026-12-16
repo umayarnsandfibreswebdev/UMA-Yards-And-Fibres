@@ -6,8 +6,8 @@ import './MakingProcess.css';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 // Mirrors STATION_T / STATION_SIDE in MakingProcessScene
-const STATION_T = [0.125, 0.375, 0.625, 0.875];
-const PHOTO_ON_RIGHT = [false, true, false, true];
+const STATION_T = [0.1, 0.3, 0.5, 0.7, 0.9];
+const PHOTO_ON_RIGHT = [false, true, false, true, false];
 
 function getReachedStageIndex(p) {
   for (let i = STATION_T.length - 1; i >= 0; i--) {
@@ -75,7 +75,7 @@ export default function MakingProcess() {
             <div className="making-kicker">
               </div>
             <h2 className="making-headline">
-              From Raw Bale <em>to Export Loom.</em>
+              From Raw Bale <em>to Dyed Finish.</em>
             </h2>
           </header>
 
@@ -110,6 +110,12 @@ export default function MakingProcess() {
                   } ${isCurrentMobile ? 'is-mobile-active' : ''}`}
                   aria-hidden={!isReached}
                 >
+                  <div className="making-caption-progress" aria-hidden="true">
+                    <span
+                      className="making-caption-progress-fill"
+                      style={{ width: `${((idx + 1) / STAGES.length) * 100}%` }}
+                    />
+                  </div>
                   <h3 className="making-caption-title">{s.title}</h3>
                   <p className="making-caption-sub">{s.subtitle}</p>
                 </div>

@@ -6,7 +6,7 @@
   position: relative;
   width: 100%;
   background:
-    radial-gradient(ellipse at 18% 0%, rgba(168, 93, 56, 0.14) 0%, transparent 52%),
+    radial-gradient(ellipse at 18% 0%, rgba(168, 133, 56, 0.14) 0%, transparent 52%),
     radial-gradient(ellipse at 86% 85%, rgba(184, 138, 82, 0.09) 0%, transparent 48%),
     #1d1712;
   color: var(--bg-alabaster);

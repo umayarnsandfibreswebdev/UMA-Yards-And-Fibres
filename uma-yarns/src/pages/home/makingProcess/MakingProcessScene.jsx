@@ -1,9 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import p1Img from '../../../assets/p1.jpg';
-import p2Img from '../../../assets/p2.jpg';
-import p3Img from '../../../assets/p3.jpg';
-import p4Img from '../../../assets/p4.jpg';
+import { PROCESS_STAGES } from './makingProcessData';
 
 const COL = {
   espresso: 0x241e18,
@@ -14,9 +11,9 @@ const COL = {
   linen: 0xefe4d2,
 };
 
-const STATION_PHOTOS = [p1Img, p2Img, p3Img, p4Img];
-const STATION_T = [0.125, 0.375, 0.625, 0.875];
-const STATION_SIDE = [-1, 1, -1, 1];
+const STATION_VIDEOS = PROCESS_STAGES.map((s) => s.video);
+const STATION_T = [0.1, 0.3, 0.5, 0.7, 0.9];
+const STATION_SIDE = [-1, 1, -1, 1, -1];
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -26,10 +23,10 @@ const smooth = (a, b, x) => {
   return t * t * (3 - 2 * t);
 };
 
-/* The thread path: bends toward each photo station along the scroll track */
+/* The thread path: bends toward each video station along the scroll track */
 function buildThreadCurve() {
-  const ys = [7.2, 5.4, 3.6, 1.8, 0, -1.8, -3.6, -5.4, -7.2];
-  const xs = [0, -0.85, 0.2, 0.85, 0, -0.85, 0.2, 0.85, 0];
+  const ys = [9.0, 7.2, 5.4, 3.6, 1.8, 0, -1.8, -3.6, -5.4, -7.2, -9.0];
+  const xs = [0, -0.85, 0, 0.85, 0, -0.85, 0, 0.85, 0, -0.85, 0];
   return new THREE.CatmullRomCurve3(
     ys.map((y, i) => new THREE.Vector3(xs[i], y, 0)),
     false,
@@ -94,11 +91,10 @@ function buildMotes(g, side) {
   };
 }
 
-/* Apply object-fit: cover UV scaling so any image aspect fits the plaque cleanly */
-function applyCoverUV(tex, planeAspect) {
-  const img = tex.image;
-  if (!img || !img.width || !img.height) return;
-  const imgAspect = img.width / img.height;
+/* Apply object-fit: cover UV scaling so any video aspect fits the plaque cleanly */
+function applyCoverUV(tex, planeAspect, mediaW, mediaH) {
+  if (!mediaW || !mediaH) return;
+  const imgAspect = mediaW / mediaH;
   tex.wrapS = THREE.ClampToEdgeWrapping;
   tex.wrapT = THREE.ClampToEdgeWrapping;
   if (imgAspect > planeAspect) {
@@ -113,15 +109,15 @@ function applyCoverUV(tex, planeAspect) {
   tex.needsUpdate = true;
 }
 
-/* ---- Framed 3D Process Photo Station ---- */
-function buildPhotoStation(g, side, threadX, src, maxAnisotropy, loader) {
-  const W = 2.5;
-  const H = 3.15;
+/* ---- Framed 3D Process Video Station ---- */
+function buildVideoStation(g, side, threadX, src, maxAnisotropy) {
+  let W = 2.5;
+  let H = 3.15;
   const PAD = 0.085;
-  const halfOuterW = W * 0.5 + PAD;
+  let desktopX = threadX + side * ((W * 0.5 + PAD) * 1.04);
 
   const holder = new THREE.Group();
-  holder.position.set(threadX + side * (halfOuterW * 1.04), 0, 0.02);
+  holder.position.set(desktopX, 0, 0.02);
   g.add(holder);
 
   // Subtle warm drop-shadow plane behind the plaque
@@ -162,8 +158,25 @@ function buildPhotoStation(g, side, threadX, src, maxAnisotropy, loader) {
   trim.position.z = 0.005;
   holder.add(trim);
 
-  // Photo surface
+  // Video element + WebGL VideoTexture
+  const video = document.createElement('video');
+  video.src = src;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  video.crossOrigin = 'anonymous';
+
+  const tex = new THREE.VideoTexture(video);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.generateMipmaps = false;
+  tex.anisotropy = maxAnisotropy;
+
   const photoMat = new THREE.MeshBasicMaterial({
+    map: tex,
     color: 0xffffff,
     transparent: true,
     opacity: 0.96,
@@ -173,15 +186,30 @@ function buildPhotoStation(g, side, threadX, src, maxAnisotropy, loader) {
   photoPlane.position.z = 0.012;
   holder.add(photoPlane);
 
-  const tex = loader.load(src, (loaded) => {
-    applyCoverUV(loaded, W / H);
-  });
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = maxAnisotropy;
-  photoMat.map = tex;
-  photoMat.needsUpdate = true;
+  const onMeta = () => {
+    const vw = video.videoWidth;
+    const vh = video.videoHeight;
+    if (!vw || !vh) return;
+    const videoAspect = vw / vh;
+    if (videoAspect >= 1.15) {
+      W = 3.15;
+      H = clamp(3.15 / videoAspect, 1.75, 2.65);
+      shadowPlane.geometry.dispose();
+      shadowPlane.geometry = new THREE.PlaneGeometry(W + PAD * 2.2, H + PAD * 2.2);
+      matBoard.geometry.dispose();
+      matBoard.geometry = new THREE.BoxGeometry(W + PAD * 2, H + PAD * 2, 0.04);
+      trim.geometry.dispose();
+      trim.geometry = new THREE.PlaneGeometry(W + 0.04, H + 0.04);
+      photoPlane.geometry.dispose();
+      photoPlane.geometry = new THREE.PlaneGeometry(W, H);
+      desktopX = threadX + side * ((W * 0.5 + PAD) * 1.04);
+      holder.position.x = desktopX;
+    }
+    applyCoverUV(tex, W / H, vw, vh);
+  };
+  video.addEventListener('loadedmetadata', onMeta);
 
-  // Small terracotta anchor dot right on the thread path where it meets the photo edge
+  // Small terracotta anchor dot right on the thread path where it meets the plaque edge
   const pin = new THREE.Mesh(
     new THREE.SphereGeometry(0.06, 16, 12),
     new THREE.MeshBasicMaterial({ color: COL.terracotta })
@@ -189,14 +217,36 @@ function buildPhotoStation(g, side, threadX, src, maxAnisotropy, loader) {
   pin.position.set(threadX, 0, 0.045);
   g.add(pin);
 
+  let wantsPlay = false;
+
   return {
-    update(t, dt, e, ptr) {
+    setPlaying(shouldPlay) {
+      if (shouldPlay === wantsPlay) return;
+      wantsPlay = shouldPlay;
+      if (shouldPlay) {
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        video.pause();
+      }
+    },
+    dispose() {
+      video.removeEventListener('loadedmetadata', onMeta);
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    },
+    update(t, dt, e, ptr, isNarrow) {
       const targetScale = lerp(0.92, 1.03, e);
       const nextScale = damp(holder.scale.x, targetScale, 7, dt);
       holder.scale.setScalar(nextScale);
 
+      holder.position.x = isNarrow ? 0 : desktopX;
+      holder.position.z = isNarrow ? 0.08 : 0.02;
+      pin.visible = !isNarrow;
+
       // Gentle editorial float & subtle parallax tilt toward pointer
-      const baseTiltY = -side * 0.08;
+      const baseTiltY = isNarrow ? 0 : -side * 0.08;
       const targetRotY = baseTiltY + ptr.x * 0.07 * (0.4 + e * 0.6);
       const targetRotX = -ptr.y * 0.05 * (0.4 + e * 0.6);
       holder.rotation.y = damp(holder.rotation.y, targetRotY, 6, dt);
@@ -231,7 +281,6 @@ export default function MakingProcessScene({ progressRef, captionRefs }) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy() || 1, 8);
-    const textureLoader = new THREE.TextureLoader();
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
@@ -272,13 +321,12 @@ export default function MakingProcessScene({ progressRef, captionRefs }) {
         side,
         group: g,
         flow: buildMotes(g, side),
-        card: buildPhotoStation(
+        card: buildVideoStation(
           g,
           side,
           stationPt.x,
-          STATION_PHOTOS[i],
-          maxAnisotropy,
-          textureLoader
+          STATION_VIDEOS[i],
+          maxAnisotropy
         ),
         e: 0,
       };
@@ -332,6 +380,9 @@ export default function MakingProcessScene({ progressRef, captionRefs }) {
     let visible = true;
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (!visible) {
+        stations.forEach((st) => st.card.setPlaying(false));
+      }
     });
     io.observe(canvas);
 
@@ -359,7 +410,8 @@ export default function MakingProcessScene({ progressRef, captionRefs }) {
       head.position.copy(pt);
       head.scale.setScalar(1 + Math.sin(clock * 4) * 0.08);
 
-      /* Station focus: photo cards and motes activate as the thread reaches them */
+      /* Station focus: video cards and motes activate as the thread reaches them */
+      const isNarrow = window.innerWidth <= 900 || wrap.clientWidth <= 900;
       let bestE = 0;
       let bestSide = 0;
       stations.forEach((st) => {
@@ -369,22 +421,40 @@ export default function MakingProcessScene({ progressRef, captionRefs }) {
           bestSide = st.side;
         }
         st.flow.update(clock, 0.5 + st.e * 1.4);
-        st.card.update(clock, dt * motion, st.e, ptr);
+        st.card.setPlaying(visible && st.e > 0.08);
+        st.card.update(clock, dt * motion, st.e, ptr, isNarrow);
       });
 
-      /* Camera stays near center thread so photo sits on one side and caption on the other */
-      const focusX = lerp(pt.x, bestSide * 0.65, bestE * 0.5);
+      /* Desktop: offset toward thread/photo; Mobile: center plaque and fit inside safe area above caption */
       const idleX = Math.sin(clock * 0.3) * 0.06 * motion;
-      camTarget.set(
-        focusX + ptr.x * 0.2 + idleX,
-        pt.y + 0.1 + ptr.y * 0.14,
-        9.4
-      );
-      camera.position.x = damp(camera.position.x, camTarget.x, 4, dt);
-      camera.position.y = damp(camera.position.y, camTarget.y, 4, dt);
-      camera.position.z = camTarget.z;
-      look.x = damp(look.x, focusX, 4, dt);
-      look.y = damp(look.y, pt.y, 4, dt);
+      if (isNarrow) {
+        const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(15));
+        const fitWidthZ = (3.65 / Math.max(camera.aspect, 0.42)) / (2 * tanHalfFov);
+        const fitHeightZ = (3.55 / 0.56) / (2 * tanHalfFov);
+        const targetZ = clamp(Math.max(fitWidthZ, fitHeightZ), 11.2, 18.0);
+        camTarget.set(
+          ptr.x * 0.1 + idleX,
+          pt.y - 0.85 + ptr.y * 0.06,
+          targetZ
+        );
+        camera.position.x = damp(camera.position.x, camTarget.x, 6, dt);
+        camera.position.y = damp(camera.position.y, camTarget.y, 6, dt);
+        camera.position.z = damp(camera.position.z, camTarget.z, 6, dt);
+        look.x = damp(look.x, 0, 6, dt);
+        look.y = damp(look.y, pt.y - 0.72, 6, dt);
+      } else {
+        const focusX = lerp(pt.x, bestSide * 0.65, bestE * 0.5);
+        camTarget.set(
+          focusX + ptr.x * 0.2 + idleX,
+          pt.y + 0.1 + ptr.y * 0.14,
+          9.4
+        );
+        camera.position.x = damp(camera.position.x, camTarget.x, 4, dt);
+        camera.position.y = damp(camera.position.y, camTarget.y, 4, dt);
+        camera.position.z = camTarget.z;
+        look.x = damp(look.x, focusX, 4, dt);
+        look.y = damp(look.y, pt.y, 4, dt);
+      }
       camera.lookAt(look);
 
       /* Dust drifts slowly */
@@ -426,6 +496,7 @@ export default function MakingProcessScene({ progressRef, captionRefs }) {
       io.disconnect();
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
+      stations.forEach((st) => st.card.dispose());
       scene.traverse((obj) => {
         obj.geometry?.dispose();
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
@@ -445,7 +516,7 @@ export default function MakingProcessScene({ progressRef, captionRefs }) {
         ref={canvasRef}
         className="making-scene-canvas"
         role="img"
-        aria-label="Three-dimensional view of the spinning thread passing through four production stage photographs"
+        aria-label="Three-dimensional view of the spinning thread passing through five production stage videos"
       />
     </div>
   );

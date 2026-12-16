@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import UmaRotatingLogo from '../../components/logo/UmaRotatingLogo';
 import './Hero.css';
 
 const HERO_IMAGE = '/hero-image.png';
@@ -132,6 +133,8 @@ const INITIAL_ENQUIRY = {
 };
 
 export default function Hero({ onOpenProducts }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
   const [photoVisible, setPhotoVisible] = useState(true);
   const [canvasFallbackSrc, setCanvasFallbackSrc] = useState('');
 
@@ -188,6 +191,7 @@ export default function Hero({ onOpenProducts }) {
       const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
 
       if (e.key === 'Escape') {
+        setMenuOpen(false);
         setEnquiryOpen(false);
         setLoupeActive(false);
         return;
@@ -232,6 +236,17 @@ export default function Hero({ onOpenProducts }) {
       window.removeEventListener('uma:preselect-enquiry', onPreselectEnquiry);
     };
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onPointerDown = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [menuOpen]);
 
   // Pointer-reactive 3D tilt, golden sunlight sheen, and 2.5x loupe tracking
   const handlePointerMove = (e) => {
@@ -347,35 +362,87 @@ export default function Hero({ onOpenProducts }) {
 
       {/* Minimal Luxury Top Navbar */}
       <header className="hero-nav">
-        <a href="#top" className="hero-brand" aria-label="UMA Yarns & Fibres home">
-          <img
-            src="/uma-logo.webp"
-            alt="UMA Yarns & Fibres"
-            className="hero-brand-logo"
-          />
-        </a>
+        <div className="hero-menu-wrap" ref={menuRef}>
+          <button
+            type="button"
+            className="hero-menu-btn"
+            aria-expanded={menuOpen}
+            aria-haspopup="true"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <svg
+              className="hero-menu-icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              {menuOpen ? (
+                <>
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                </>
+              ) : (
+                <>
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </>
+              )}
+            </svg>
+            <span className="hero-menu-label">Menu</span>
+          </button>
 
-        <nav aria-label="Primary Navigation">
-          <ul className="hero-nav-links">
-            <li><a href="#heritage">Heritage</a></li>
-            <li>
-              <a
-                href="#products"
-                onClick={(e) => {
-                  if (typeof onOpenProducts === 'function') {
-                    e.preventDefault();
-                    onOpenProducts();
-                  }
-                }}
-              >
-                Products
-              </a>
-            </li>
-            <li><a href="#process">Spinning Process</a></li>
-            <li><a href="#exports">Global Exports</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
+          {menuOpen && (
+            <nav className="hero-menu-dropdown" aria-label="Primary Navigation">
+              <ul className="hero-menu-list">
+                <li>
+                  <a href="#heritage" onClick={() => setMenuOpen(false)}>
+                    Heritage
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#products"
+                    onClick={(e) => {
+                      setMenuOpen(false);
+                      if (typeof onOpenProducts === 'function') {
+                        e.preventDefault();
+                        onOpenProducts();
+                      }
+                    }}
+                  >
+                    Products
+                  </a>
+                </li>
+                <li>
+                  <a href="#process" onClick={() => setMenuOpen(false)}>
+                    Spinning Process
+                  </a>
+                </li>
+                <li>
+                  <a href="#exports" onClick={() => setMenuOpen(false)}>
+                    Global Exports
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" onClick={() => setMenuOpen(false)}>
+                    Contact
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          )}
+        </div>
+
+        <a href="#top" className="hero-brand" aria-label="UMA Yarns & Fibres home">
+          <UmaRotatingLogo />
+        </a>
 
         <div className="hero-nav-tools">
           <button

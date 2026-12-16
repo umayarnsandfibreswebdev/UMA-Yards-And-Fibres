@@ -16,50 +16,54 @@ export const PRODUCT_CATEGORIES = [
     products: [
       {
         id: 'recycled-100-cotton',
-        name: 'Recycled 100% Cotton',
+        name: 'Recycled Cotton Fiber',
         subFilter: 'regenerated',
-        subtitle: 'Regenerated Break-Comber Cotton Fibre',
+        subtitle: 'Break Comber Fibre · OE & Ring Spun Usage',
         image: '/products/recycled-100-cotton.jpg',
-        pills: ['GRS Certified', 'Pre-Consumer', '1%–2% Low Trash'],
-        specLine: '100% Ring-Frame Waste · Bales 100 – 120 kg · OE Spinning Ready',
+        pills: ['22mm-25mm', 'Open end Spinning'],
+        specLine: 'Cut length: 20-24mm · Strength: 25-28 g/tex · Bale weight: 150-160 kgs',
         certifications: ['GRS Certified', 'Pre-Consumer Cotton'],
         summary:
-          '100% Cotton Break Comber—also known as Regenerated or Recycled Cotton Fiber—is produced from ring-frame cotton yarn waste and engineered as a clean, uniform raw material for open-end spinning mills producing coarse-count yarns.',
+          'Recycled cotton fibre from 100% Ring Spun Hard waste, converting into Break Comber fibre use for OE and Ring Spun usage.',
         specs: [
-          { label: 'Composition', value: '100% Regenerated Ring-Frame Cotton' },
-          { label: 'Bale Weight', value: '100 – 120 kg Compressed Bales' },
-          { label: 'Trash Content', value: 'Low Trash Grade (1% – 2%)' },
-          { label: 'Primary End-Use', value: 'Open-End (OE) Spinning, Coarse Yarns, Denim & Home Textiles' },
-          { label: 'Quality Assurance', value: 'Staple & Trash Tested per Lot' },
+          { label: 'Composition', value: 'Recycled Cotton Fibre' },
+          { label: 'Cut length', value: '20-24mm' },
+          { label: 'Strength', value: '25-28 g/tex' },
+          { label: 'Trash', value: '1-2%' },
+          { label: 'End Use', value: 'OE and Ring Spun Spinning' },
+          { label: 'Bale weight', value: '150-160 kgs' },
+          { label: 'Quality Assurance', value: 'Inspect each bale before dispatch' },
         ],
         highlights: [
-          'Consistent staple distribution suited for high-speed rotor spinning',
-          'Available in natural raw white and sorted shade lots',
-          'Mill-direct bulk dispatch from Coimbatore',
+          '100% Ring Spun Hard waste converted into Break Comber fibre',
+          'Low trash grade (1-2%) with 25-28 g/tex bundle strength',
+          'Each 150-160 kg bale inspected before dispatch from Coimbatore',
         ],
       },
       {
         id: 'recycled-100-viscose',
-        name: 'Recycled 100% Viscose',
+        name: 'Recycled Viscose Fiber',
         subFilter: 'regenerated',
-        subtitle: 'Regenerated Cellulosic Spinning Fibre',
+        subtitle: 'Break Comber Fibre · OE & Ring Spun Usage',
         image: '/products/recycled-100-viscose.jpg',
-        pills: ['GRS Certified', '1.2 – 1.5 Denier', 'OEKO-TEX Std 100'],
-        specLine: '38 – 44 mm Staple · Soft Lustre · Ring & Rotor Blending',
+        pills: ['22mm-25mm', 'Open end Spinning'],
+        specLine: 'Cut length: 25-30mm · Strength: 25-28 g/tex · Bale weight: 150-160 kgs',
         certifications: ['GRS Certified', 'OEKO-TEX Standard 100'],
         summary:
-          'Cleanly opened regenerated viscose fibre offering soft hand-feel, reliable lustre, and smooth blending performance with cotton or polyester in ring and rotor spinning.',
+          'Recycled Viscose fibre from 100% Ring Spun Hard waste, converting into Break Comber fibre use for OE and Ring Spun usage.',
         specs: [
-          { label: 'Composition', value: '100% Regenerated Cellulosic Viscose' },
-          { label: 'Denier / Cut Length', value: '1.2 – 1.5 Denier · 38 – 44 mm' },
-          { label: 'Packing Format', value: 'Compressed Export Bales' },
-          { label: 'Primary End-Use', value: 'Blended Apparel Yarns, Soft Knits & Woven Shirting' },
-          { label: 'Quality Assurance', value: 'Moisture & Evenness Checked' },
+          { label: 'Composition', value: 'Recycled Viscose Fibre' },
+          { label: 'Cut length', value: '25-30mm' },
+          { label: 'Strength', value: '25-28 g/tex' },
+          { label: 'Trash', value: '1-2%' },
+          { label: 'End Use', value: 'OE and Ring Spun Spinning' },
+          { label: 'Bale weight', value: '150-160 kgs' },
+          { label: 'Quality Assurance', value: 'Inspect each bale before dispatch' },
         ],
         highlights: [
-          'Smooth drafting behavior in cotton-viscose intimate blends',
-          'Uniform dye uptake across bulk production lots',
-          'Custom bale-lot allocation for repeat mill programs',
+          '100% Ring Spun Hard waste converted into Break Comber viscose fibre',
+          '25-30mm cut length with 25-28 g/tex strength and 1-2% trash',
+          'Each 150-160 kg bale inspected before dispatch from Coimbatore',
         ],
       },
       {
@@ -152,276 +156,236 @@ export const PRODUCT_CATEGORIES = [
     ],
     products: [
       {
-        id: 'greige-cotton-yarn',
-        name: 'Greige Cotton Yarn',
+        id: 'cotton-yarn',
+        name: '100% Cotton Yarn',
         subFilter: 'cotton-blends',
-        subtitle: 'Greige Cotton Yarn · Weaving & Knitting',
+        subtitle: 'Weaving & Knitting · Semi Combed, Combed & Combed Compact',
         image: '/products/greige-cotton-yarn.jpg',
-        pills: ['1/6 – 1/120 NE & 2 Ply', 'CSP 2000–3300', 'RKM 18–25'],
-        specLine:
-          'Ring Spun, Compact, Siro, OE, MVS & TFO · Polybag or Carton (50–75 kgs)',
-        certifications: ['Organic', 'Fairtrade', 'BCI', 'Recycled GRS', 'OCS'],
+        pills: ['Semi Combed Yarn', 'Combed Yarn', 'Combed Compact yarn'],
+        specLine: '2s Ne to 100s Ne & 2 ply · CSP 1100 to 6000 · Weaving and Knitting',
+        certifications: ['CMIA', 'BCI', 'Supima', 'PIMA', 'Suvin', 'Kasturi Cotton'],
         summary:
-          'Cotton greige yarn by Uma Yarns and Fibres is a superior quality greige yarn manufactured using cotton. Greige yarns are ideal for many purposes like making fabrics and clothes. Cotton greige yarns come in natural colour. It is a coated continuous thread to withstand industrial processes like sewing. Uma Yarns and Fibres is one of the best cottons greige yarn manufacturers in India. These are produced in house at our factories that have state-of-the-art machineries. We have one of the most sophisticated plants in India. For more information on cotton greige yarn, kindly reach out to us.',
+          'We specialise in various qualities of 100% cotton yarn with different parameters tailored for weaving and knitting programs.',
         specs: [
-          { label: 'Count Range', value: '1/6 - 1/120 NE & 2 PLY' },
+          { label: 'Yarn Count Range', value: '2s Ne to 100s Ne & 2 ply' },
+          { label: 'Process', value: 'Weaving and Knitting' },
+          { label: 'Spinning Methods', value: 'Semi Combed, Combed and Combed Compact' },
+          { label: 'CSP range', value: '1100 to 6000' },
           {
-            label: 'Blends',
+            label: 'Yarn Quality',
             value:
-              '100% COTTON, COTTON/POLYESTER, COTTON/BAMBOO, COTTON/HEMP, COTTON/VISCOSE/COTTON/TENCEL, 100% OPEN END COTTON',
-          },
-          {
-            label: 'Sustainable Cotton',
-            value: 'SUSTAINABLE COTTON LIKE ORGANIC, FAIRTRADE, BCI, RECYCLED GRS, OCS',
-          },
-          {
-            label: 'Spinning Process',
-            value:
-              'RING SPUN, COMPACT, SIRO, OPEN END, MVS & TFO - AVAILABLE IN CARDED & COMBED, COMBED COMPACT',
-          },
-          { label: 'CSP Range', value: '2000 - 3300' },
-          { label: 'RKM Range', value: '18 – 25' },
-          {
-            label: 'Packing',
-            value: 'Packed in either Polybag or Carton box with weight range of 50-75 kgs',
-          },
-          {
-            label: 'Blend Ratios',
-            value: 'Varying with different blend ratio as per the customer’s choice',
+              'Indian Cotton, Australian Cotton, CMIA, BCI, Supima, PIMA, Suvin, Kasturi Cotton, USA Cotton',
           },
         ],
         highlights: [
-          'CSP range from 2000–3300 and RKM range from 18–25',
-          'All greige yarns packed in polybag or carton box (50–75 kgs)',
-          'Custom blend ratios supplied as per customer choice',
+          'Count range from 2s Ne to 100s Ne & 2 ply with CSP 1100 to 6000',
+          'Available in Semi Combed, Combed, and Combed Compact spinning',
+          'Sourced across Indian, Australian, USA, Supima, PIMA, Suvin & Kasturi cotton',
         ],
       },
       {
-        id: 'viscose-yarns',
-        name: 'Viscose Yarns',
+        id: 'viscose-yarn',
+        name: '100% Viscose Yarn',
         subFilter: 'cellulosic-bast',
-        subtitle: 'Birla Viscose, Modal, Micro Modal & Tencel Ring-Spun Yarns',
+        subtitle: 'Weaving & Knitting · Semi Combed, Combed Compact, SIRO & Vortex',
         image: '/products/viscose-yarns.jpg',
-        pills: ['Ne 16 to Ne 60', '100% & 50/50 Blends', 'Ring Spun'],
-        specLine:
-          'Birla Viscose, Modal, Micro Modal & Tencel · High Strength & Anti-Shrinkage',
-        certifications: ['Birla Viscose', 'Lenzing Modal', 'Lenzing Tencel'],
+        pills: [
+          'Semi Combed Yarn',
+          'Combed Yarn',
+          'Combed Compact yarn',
+          'SIRO compact Yarn',
+        ],
+        specLine: '2s Ne to 80s Ne & 2 ply · CSP 1100 to 6000 · Lenzing, Birla & Sateri',
+        certifications: ['Lenzing Viscose', 'Birla Viscose', 'Sateri Viscose'],
         summary:
-          'Uma Yarns and Fibres offers an extensive gamut of viscose yarns to its clients. It is manufactured using high quality materials to make sure that these products pass all the quality tests according to the defined industry standards. We can manufacture and supply viscose yarn of various sizes and counts. These yarns have gained a wide appreciation and demand in the market for its features like high strength, anti-shrinkage nature, quality, and our service. Owing to our extensive market experience, we have been able to serve our valued clients a wide range of viscose yarns.',
+          'We specialise in various qualities of 100% viscose yarn with different parameters across Ring, SIRO Compact, and Vortex spinning.',
         specs: [
+          { label: 'Yarn Count Range', value: '2s Ne to 80s Ne & 2 ply' },
+          { label: 'Process', value: 'Weaving and Knitting' },
           {
-            label: 'Birla Viscose',
-            value:
-              'First-generation cellulose fiber used for classic summer clothing with a soft flowing look; blended with polyester for knitwear for natural flow and breathability.',
+            label: 'Spinning Methods',
+            value: 'Semi Combed, Combed and Combed Compact, SIRO Compact, Vortex',
           },
-          {
-            label: 'Modal',
-            value:
-              'Lenzing Modal produced from beech wood; superior softness stays pleasant even after repeated washing. Ideal for lingerie, loungewear, night & day wear of terry cloths.',
-          },
-          {
-            label: 'Micro Modal',
-            value:
-              'Extra fine Lenzing modal variant making textiles even lighter with a "skin on skin" luxurious feel for lingerie and home wear.',
-          },
-          {
-            label: 'Tencel',
-            value:
-              'Extracted from aromatic eucalyptus wood; soft as silk, strong as polyester, cool as linen, warm as wool, and absorbent as cotton. Rapid moisture absorption helps prevent bacteria growth.',
-          },
-          {
-            label: 'Birla Viscose Counts',
-            value:
-              '100% VISCOSE: Ne 20, 24, 30, 34, 40 · 100% VISCOSE WEAVING: Ne 16, 18, 20 · VISCOSE/COTTON 50/50: Ne 24, 30, 34',
-          },
-          {
-            label: 'Modal Counts',
-            value:
-              '100% MODAL: Ne 20, 24, 30, 34, 40 · MODAL/COTTON 50/50: Ne 24, 30, 34, 40',
-          },
-          {
-            label: 'Micro Modal Counts',
-            value:
-              '100% MICRO MODAL: Ne 30, 34, 40, 50, 60 · MICRO MODAL/COTTON 50/50: Ne 30, 40, 50',
-          },
-          {
-            label: 'Tencel Counts',
-            value:
-              '100% TENCEL STD: Ne 20, 24, 30 · 100% TENCEL LF or A100: Ne 20, 24, 30 · TENCEL LF /COTTON 50/50: Ne 20, 24, 30',
-          },
+          { label: 'CSP range', value: '1100 to 6000' },
+          { label: 'Yarn Quality', value: 'Lenzing Viscose, Birla Viscose, Sateri Viscose' },
         ],
         highlights: [
-          'High strength, anti-shrinkage stability, and smooth lustre across counts',
-          'Sourced from Birla Viscose and Lenzing (Modal, Micro Modal & Tencel)',
-          'Available in 100% pure and 50/50 cotton-blended ring-spun counts',
+          'Count range from 2s Ne to 80s Ne & 2 ply with CSP 1100 to 6000',
+          'Spun in Semi Combed, Combed Compact, SIRO Compact, and Vortex',
+          'Manufactured with Lenzing, Birla, and Sateri viscose fibres',
         ],
       },
       {
-        id: 'polyester-yarn',
-        name: 'Polyester Yarn',
+        id: 'cotton-polyester-blend-yarn',
+        name: 'Cotton Polyester Blend Yarn',
         subFilter: 'cotton-blends',
-        subtitle: 'Greige Polyester Yarn · Weaving & Knitting',
+        subtitle: 'Weaving & Knitting · Ring Spun PC Blends',
         image: '/products/polyester-yarn.jpg',
-        pills: ['1/6 – 1/80 NE & 2 Ply', '100% & PC Blends', 'Ring & Vortex'],
-        specLine:
-          'Virgin & GRS Recycled Polyester · PC 40:60, 48:52, 65:35, 20:80',
-        certifications: ['GRS Recycled Option', 'Organic', 'Fairtrade', 'BCI', 'OCS'],
+        pills: ['Ring Spun', '65%P:35%C', '50%P:50%C', '80%P:20%C', '60%C:40%P'],
+        specLine: '2s Ne to 40s Ne & 2 ply · CSP 1100 to 3000 · Ring Spun',
+        certifications: ['Reliance Polyester', 'Recycled Polyester', 'Indian Pure Cotton'],
         summary:
-          'Polyester yarn is a type of yarn manufactured by Uma Yarns and Fibres. It is made from synthetic materials as per the industry standards and certifications. We have a wide range of polyester yarns for buyers ranging in sizes, counts and weight. Polyester yarn in used by industries for making fabrics, textiles, clothing, and other materials. Due to its durability and warmth, it is often used as a substitute for wool by knitters and other fiber artists who are allergic to animal fibres. Uma Yarns and Fibres is the major supplier to various mills, factories, and companies for the past four decades. We are popular in the polyester yarn industry for our high-quality yarn that is delivered on time. Our facility has an arrangement to manufacture world class polyester yarn. We can supply them regularly to satisfy your custom needs. For enquiries, contact our representative.',
+          'We specialise in various qualities of Cotton Polyester blend yarn with customisable blend ratios and parameters.',
         specs: [
-          { label: 'Count Range', value: '1/6 – 1/80 NE & 2 PLY' },
+          { label: 'Yarn Count Range', value: '2s Ne to 40s Ne & 2 ply' },
+          { label: 'Process', value: 'Weaving and Knitting' },
+          { label: 'Spinning Methods', value: 'Ring Spun' },
+          { label: 'CSP range', value: '1100 to 3000' },
           {
-            label: 'Blends',
-            value:
-              '100% POLYESTER, 100% RECYCLED POLYESTER WITH GRS CERTIFICATION, PC 40:60, PC 48:52, PC 65:35, PC 20:80',
-          },
-          {
-            label: 'Sustainable Cotton',
-            value: 'SUSTAINABLE COTTON LIKE ORGANIC, FAIRTRADE, BCI, RECYCLED GRS, OCS',
-          },
-          {
-            label: 'Spinning Process',
-            value:
-              'RING SPUN, COMPACT, SIRO, OPEN END, MVS & TFO – AVAILABLE IN CARDED & COMBED, COMBED COMPACT',
+            label: 'Yarn Quality',
+            value: 'Reliance Polyester, Recycled Polyester, Indian Pure Cotton',
           },
         ],
         highlights: [
-          'Over four decades of regular mill supply across sizes, counts, and weights',
-          'Includes 100% virgin, GRS-certified recycled polyester, and PC blends',
-          'Available across Ring Spun, Compact, Siro, Open End, MVS & TFO',
+          'Standard and custom ratios: 65%P:35%C, 50%P:50%C, 80%P:20%C, 60%C:40%P',
+          'Ring Spun counts from 2s Ne to 40s Ne & 2 ply (CSP 1100 to 3000)',
+          'Available with Reliance virgin or recycled polyester and Indian cotton',
         ],
       },
       {
-        id: 'hemp-yarn',
-        name: 'Hemp Yarn',
-        subFilter: 'cellulosic-bast',
-        subtitle: 'Greige Hemp Yarn · Weaving & Knitting · Ring Spun',
-        image: '/products/hemp-yarn.jpg',
-        pills: ['1/7 – 1/30 NE', '100% & Hemp Blends', 'Ring Spun'],
-        specLine:
-          'Sourced from Europe & Nepal · 55/45, 20/80, 30/70, Tencel & Recycle Poly',
-        certifications: ['Negative Carbon Footprint', 'Organic', 'Fairtrade', 'BCI', 'GRS', 'OCS'],
+        id: 'cotton-viscose-blend-yarn',
+        name: 'Cotton Viscose Blend Yarn',
+        subFilter: 'cotton-blends',
+        subtitle: 'Weaving & Knitting · Ring Spun CV Blends',
+        image: '/products/viscose-yarns.jpg',
+        pills: ['Ring Spun', '65%P:35%V', '50%P:50%C', '80%V:20%C', '60%C:40%V'],
+        specLine: '2s Ne to 40s Ne & 2 ply · CSP 1100 to 3000 · Ring Spun',
+        certifications: ['Lenzing Viscose', 'Birla Viscose', 'Sateri Viscose'],
         summary:
-          'Uma Yarns and Fibres offers an exclusive range of Hemp yarn with blends. Hemp is a sustainable product that has negative carbon footprints. It has cotton like features. Hemp yarn with blends is a type of yarn that will be mixed with other natural or synthetic fibres to achieve special qualities for the yarn. We are sourcing the best quality Flax and Hemp Cottonized fibre from Europe and Nepal. The long-staple flax and tow is modified (shorten and refined) into a fibre with the characteristics of cotton, an artificial or synthetic fibre that is suitable to spin on the short staple ring or rotor spinning system. We supply fibres with different quality characteristics, in cooperation with the spinner. Hemp yarn with blends come in hemp cotton blends, hemp linen blends, hemp poly blends etc. We can supply any blend variations as per client requirements. The products are made from superior quality raw materials. Most notable features of hemp yarn with blends are that they have high durability, they are sustainable and comes in variety of blends. We offer hemp yarn with blends at the most competitive market prices. To know more about this product, kindly contact us.',
+          'We specialise in various qualities of Cotton Viscose blend yarn with different parameters for weaving and knitting.',
         specs: [
-          { label: 'Count Range', value: '1/7 - 1/30 NE' },
+          { label: 'Yarn Count Range', value: '2s Ne to 40s Ne & 2 ply' },
+          { label: 'Process', value: 'Weaving and Knitting' },
+          { label: 'Spinning Methods', value: 'Ring Spun' },
+          { label: 'CSP range', value: '1100 to 3000' },
           {
-            label: 'Blends',
-            value:
-              '100% HEMP LONG FIBER YARN RINGSPUN, 55% HEMP 45% ORGANIC COTTON, 55% HEMP 45% COMBED ORGANIC COTTON, 20% HEMP 80% ORGANIC COTTON, 30% HEMP 70% ORGANIC COTTON, 55% HEMP 45% TENCEL, 55% HEMP 45% RECYCLE POLYESTER',
-          },
-          {
-            label: 'Sustainable Cotton',
-            value: 'SUSTAINABLE COTTON LIKE ORGANIC, FAIRTRADE, BCI, RECYCLED GRS, OCS',
-          },
-          { label: 'Spinning Process', value: 'RING SPUN' },
-        ],
-        highlights: [
-          'Sustainable bast fibre with negative carbon footprint and high durability',
-          'Cottonized flax/hemp sourced from Europe and Nepal for short-staple spinning',
-          'Custom blend ratios with organic cotton, Tencel, or recycled polyester',
-        ],
-      },
-      {
-        id: 'linen-yarn',
-        name: 'Linen Yarn',
-        subFilter: 'cellulosic-bast',
-        subtitle: 'Wetspun & Dry/Semi-Wet Bast Linen Yarns',
-        image: '/products/linen-yarn.jpg',
-        pills: ['NM 8–42 (14.2–70 Lea)', 'NM 3.5–15 (5.8–25 Lea)', 'Bast / Phloem Fibre'],
-        specLine:
-          '100% Linen & 55% Linen Blends (Cotton, Rayon, Polyester, Acrylic)',
-        certifications: ['Bast / Phloem Fibre', 'High Tensile Strength', 'Cotton & Synthetic Blends'],
-        summary:
-          'Linen fibre is plant fibre collected from the phloem (the "inner bark" or the skin) or bast surrounding the stem of certain, mainly dicotyledonic, plants. They support the conductive cells of the phloem and provide strength to the stem. Most of the technically important bast fibres are obtained from herbs cultivated in agriculture, as for instance flax, hemp, or ramie, but also bast fibres from wild plants, as stinging nettle, and trees such as the Tilia, have been used to some extent. Since the valuable fibres are in the phloem, they must often be separated from the xylem material ("woody core"), and sometimes also from epidermis. The process for this is called retting and can be performed by micro-organisms either on land (nowadays the most important) or in water, or by chemicals (for instance high pH and chelating agents) or by pectinolytic enzymes. In the phloem bast fibres occur in bundles that are glued together by pectin and calcium ions. More intense retting separates the fibre bundles into elementary fibres, that can be several centimetres long. Often bast fibres have higher tensile strength than other kinds and are used in high-quality textiles (sometimes in blends with cotton or synthetic fibres), ropes, yarn, paper, composite materials and burlap. A special property of bast fibres is that they contain a special structure, the fibre node, that represents a weak point. Seed hairs, such as cotton, do not have nodes.',
-        specs: [
-          {
-            label: 'Wetspun Blends',
-            value:
-              '100% LINEN YARN · LINEN 55% COTTON 45% YARN · LINEN 55% RAYON 45% YARN · LINEN 55% POLYESTER 45% YARN · LINEN 55% ACRYLIC 45% YARN',
-          },
-          {
-            label: 'Wetspun Counts (NM/LEA)',
-            value: 'NM 8 TO 42 (14.2 LEA TO 70 LEA)',
-          },
-          {
-            label: 'Dry/Semi-Wet Blends',
-            value: '100% LINEN YARN',
-          },
-          {
-            label: 'Dry/Semi-Wet Counts',
-            value: 'NM 3.5 TO 15 (5.8 LEA TO 25 LEA)',
+            label: 'Yarn Quality',
+            value: 'Lenzing Viscose, Birla Viscose, Sateri Viscose, Indian Pure Cotton',
           },
         ],
         highlights: [
-          'Wetspun counts NM 8 to 42 (14.2 to 70 Lea) in 100% linen and 55/45 blends',
-          'Dry/Semi-Wet 100% linen yarn in NM 3.5 to 15 (5.8 to 25 Lea)',
-          'High tensile strength bast fibre separated via controlled retting',
+          'Blend options including 80%V:20%C, 60%C:40%V, 65%P:35%V & 50%P:50%C',
+          'Ring Spun counts from 2s Ne to 40s Ne & 2 ply (CSP 1100 to 3000)',
+          'Blended with Lenzing, Birla, Sateri viscose and Indian pure cotton',
         ],
       },
       {
-        id: 'bamboo-yarn',
-        name: 'Bamboo Yarn',
+        id: 'specialised-viscose-yarns',
+        name: 'Specialised Viscose Yarns',
         subFilter: 'cellulosic-bast',
-        subtitle: 'Greige Bamboo Yarn · Weaving & Knitting · Ring Spun',
+        subtitle: 'Modal, Micro Modal, Lyocell & Livaeco',
+        image: '/products/viscose-yarns.jpg',
+        pills: ['Modal', 'Micro Modal', 'Lyocell', 'Livaeco'],
+        specLine: '2s Ne to 80s Ne & 2 ply · CSP 1100 to 6000 · Compact, SIRO & Vortex',
+        certifications: ['Modal', 'Micro Modal', 'Lyocell', 'Livaeco'],
+        summary:
+          'We specialise in various qualities of specialised regenerated cellulosic yarns including Modal, Micro Modal, Lyocell, and Livaeco.',
+        specs: [
+          { label: 'Yarn Count Range', value: '2s Ne to 80s Ne & 2 ply' },
+          { label: 'Process', value: 'Weaving and Knitting' },
+          {
+            label: 'Spinning Methods',
+            value: 'Semi Combed, Combed and Combed Compact, SIRO Compact, Vortex',
+          },
+          { label: 'CSP range', value: '1100 to 6000' },
+          { label: 'Yarn Quality', value: 'Modal, Micro Modal, Lyocell, Livaeco' },
+        ],
+        highlights: [
+          'Available in Modal, Micro Modal, Lyocell, and Livaeco qualities',
+          'Count range 2s Ne to 80s Ne & 2 ply with CSP 1100 to 6000',
+          'Engineered across Semi Combed, Combed Compact, SIRO Compact, and Vortex',
+        ],
+      },
+      {
+        id: 'bamboo-yarns',
+        name: '100% Bamboo Yarns',
+        subFilter: 'cellulosic-bast',
+        subtitle: 'Mechanically Processed Bamboo · Weaving & Knitting',
         image: '/products/bamboo-yarn.jpg',
-        pills: ['1/6 – 1/60 NE & 2 Ply', 'Antibacterial & UV', 'Ring Spun'],
-        specLine:
-          'Tanboocel® Jigao Bamboo Fibre Yarns · 100% & Blended Counts',
-        certifications: ['Antibacterial & Antifungal', 'Biodegradable', 'UV & Antistatic'],
+        pills: [
+          'Semi Combed Yarn',
+          'Combed Yarn',
+          'Combed Compact yarn',
+          'SIRO compact Yarn',
+        ],
+        specLine: '2s Ne to 80s Ne & 2 ply · CSP 1100 to 6000 · Mechanically Processed',
+        certifications: ['Mechanically Processed Bamboo'],
         summary:
-          'Smooth, soft, and luxurious feel: It has a basic round surface which makes it very smooth and to sit perfectly next to the skin. Bamboo apparel is softer than the softest cotton, and it has a natural sheen like silk or cashmere. Bamboo drapes like silk or satin yet is less expensive and more durable. Bamboo / Organic cotton blends are also extremely soft but heavier in weight.',
+          'We specialise in various qualities of 100% mechanically processed bamboo yarn with different parameters for weaving and knitting.',
         specs: [
-          { label: 'Count Range', value: '1/6 – 1/60 NE & 2 PLY' },
+          { label: 'Yarn Count Range', value: '2s Ne to 80s Ne & 2 ply' },
+          { label: 'Process', value: 'Weaving and Knitting' },
           {
-            label: 'Blends',
-            value:
-              '100% BAMBOO, BAMBOO:ORGANIC COTTON, BAMBOO:COTTON, BAMBOO:LINEN, BAMBOO:POLYESTER, BAMBOO:WOOL',
+            label: 'Spinning Methods',
+            value: 'Semi Combed, Combed and Combed Compact, SIRO Compact, Vortex',
           },
-          {
-            label: 'Sustainable Cotton',
-            value: 'SUSTAINABLE COTTON LIKE ORGANIC, FAIRTRADE, BCI, RECYCLED GRS, OCS',
-          },
-          {
-            label: 'Brand',
-            value: 'TANBOOCEL® JIGAO BAMBOO FIBRE YARNS',
-          },
-          { label: 'Spinning Process', value: 'RING SPUN' },
-          {
-            label: 'Allergy Reduced',
-            value:
-              'Bamboo’s organic and naturally smooth fiber properties are non – irritating to the skin, making it ideal for people with skin sensitivities or other allergies and dermatitis.',
-          },
-          {
-            label: 'Good Absorption Ability',
-            value:
-              'Bamboo fiber absorbs and evaporates sweat very quickly. Its ultimate breathability keeps the wearer comfortable and dry for a very longer period.',
-          },
-          {
-            label: 'Temperature Adaptability',
-            value:
-              'Fabrics made from bamboo fiber are highly breathable in hot weather and keep the wearer in cold season. Bamboo is naturally cool to the touch, while micro-gaps and micro-holes in the cross-section aid moisture absorption, ventilation, and warmth retention.',
-          },
-          {
-            label: 'Antibacterial',
-            value:
-              'Naturally antibacterial, antifungal, and anti-static with "bamboo kun" bio-agent retained in bamboo fabrics for a healthier, germ-free, and odour-free feel.',
-          },
-          {
-            label: 'Thermal Regulating & UV Protection',
-            value:
-              'Warm in winter and cool in summer with excellent wicking and natural protection against harmful UV rays.',
-          },
-          {
-            label: 'Antistatic, Green & Breathable',
-            value:
-              'High moisture absorption enhances anti-static properties; 100% biodegradable regenerated cellulose from 3–4 year old bamboo with micro-gaps for rapid sweat evaporation.',
-          },
+          { label: 'CSP range', value: '1100 to 6000' },
+          { label: 'Yarn Quality', value: 'Mechanically processed Bamboo' },
         ],
         highlights: [
-          'Spun as Tanboocel® Jigao Bamboo Fibre Yarns (1/6 – 1/60 NE & 2 Ply)',
-          'Naturally antibacterial, biodegradable, UV-protective, and moisture-wicking',
-          'Available in 100% bamboo and blends with organic cotton, cotton, linen, polyester, or wool',
+          'Mechanically processed 100% bamboo yarn (2s Ne to 80s Ne & 2 ply)',
+          'CSP range from 1100 to 6000 for both weaving and knitting',
+          'Spun via Semi Combed, Combed Compact, SIRO Compact, and Vortex',
+        ],
+      },
+      {
+        id: 'linen-blended-yarns',
+        name: 'Linen Blended Yarns',
+        subFilter: 'cellulosic-bast',
+        subtitle: 'European Certified Flax · Ring Spun & Open End',
+        image: '/products/linen-yarn.jpg',
+        pills: [
+          'Linen Cotton',
+          'Linen Viscose',
+          'Linen Bamboo',
+          'Linen Lyocell',
+          'Tri Blended with Linen',
+        ],
+        specLine: '2s Ne to 40s Ne & 2 ply · CSP 1100 to 3000 · Ring Spun & Open End',
+        certifications: ['European Certified Flax'],
+        summary:
+          'We specialise in various qualities of Linen blended yarns with different parameters across cotton, viscose, bamboo, lyocell, and tri-blends.',
+        specs: [
+          { label: 'Yarn Count Range', value: '2s Ne to 40s Ne & 2 ply' },
+          { label: 'Process', value: 'Weaving and Knitting' },
+          { label: 'Spinning Methods', value: 'Semi Combed Ring Spun and Open End' },
+          { label: 'CSP range', value: '1100 to 3000' },
+          { label: 'Yarn Quality', value: 'European Certified Flax' },
+        ],
+        highlights: [
+          'Blends: Linen Cotton, Linen Viscose, Linen Bamboo, Linen Lyocell & Tri-Blends',
+          'Spun in 2s Ne to 40s Ne & 2 ply via Semi Combed Ring Spun and Open End',
+          'Made using European Certified Flax (CSP 1100 to 3000)',
+        ],
+      },
+      {
+        id: 'hemp-blended-yarns',
+        name: 'Hemp Blended Yarns',
+        subFilter: 'cellulosic-bast',
+        subtitle: 'Cottonized Bast Hemp · Ring Spun & Open End',
+        image: '/products/hemp-yarn.jpg',
+        pills: [
+          'Hemp Cotton',
+          'Hemp Viscose',
+          'Hemp Bamboo',
+          'Hemp Lyocell',
+          'Tri Blended with Hemp',
+        ],
+        specLine: '2s Ne to 40s Ne & 2 ply · CSP 1100 to 3000 · Ring Spun & Open End',
+        certifications: ['European Certified Bast Fibre'],
+        summary:
+          'We specialise in various qualities of Hemp blended yarns with different parameters across cotton, viscose, bamboo, lyocell, and tri-blends.',
+        specs: [
+          { label: 'Yarn Count Range', value: '2s Ne to 40s Ne & 2 ply' },
+          { label: 'Process', value: 'Weaving and Knitting' },
+          { label: 'Spinning Methods', value: 'Semi Combed Ring Spun and Open End' },
+          { label: 'CSP range', value: '1100 to 3000' },
+          { label: 'Yarn Quality', value: 'European Certified Hemp & Flax' },
+        ],
+        highlights: [
+          'Blends: Hemp Cotton, Hemp Viscose, Hemp Bamboo, Hemp Lyocell & Tri-Blends',
+          'Spun in 2s Ne to 40s Ne & 2 ply via Semi Combed Ring Spun and Open End',
+          'Consistent CSP 1100 to 3000 for weaving and knitting applications',
         ],
       },
     ],
@@ -637,43 +601,8 @@ export const PRODUCT_CATEGORIES = [
     ],
   },
   {
-    id: 'towels',
-    number: '04',
-    name: 'Towels',
-    divisionTitle: 'Hospitality & Terry Towel Programs',
-    tagline: 'Hospitality, Retail & Kitchen Terry Collections',
-    description:
-      'High-absorbency terry, waffle, and dobby-border towels crafted in organic cotton, bamboo, and EcoVero blends for hotels, spas, and retail brands.',
-    heroImage: '/products/varieties-of-towels.jpg',
-    products: [
-      {
-        id: 'varieties-of-towels',
-        name: 'Varieties Of Towels',
-        subtitle: 'Bath, Beach, Hand, Face & Kitchen/Tea Towel Programs',
-        image: '/products/varieties-of-towels.jpg',
-        pills: ['350 – 650 GSM', 'Ring-Spun Pile', 'GOTS & OEKO-TEX'],
-        specLine: 'Bath, Beach, Hand & Tea Towels · 12s – 2/40s Pile · Custom Jacquard',
-        certifications: ['GOTS Organic', 'OEKO-TEX Standard 100', 'Fair-Trade Option'],
-        summary:
-          'Complete terry and flat-weave towelling collections woven with ring-spun zero-twist, combed cotton, bamboo, and EcoVero yarns for plush absorbency and commercial wash durability.',
-        specs: [
-          { label: 'Product Range', value: 'Bath Towels, Bath Sheets, Beach, Hand, Face & Tea Towels' },
-          { label: 'GSM Range', value: '350 GSM to 650 GSM (Lightweight to Plush Spa)' },
-          { label: 'Standard Sizes', value: '30×30 cm, 40×60 cm, 50×90 cm, 70×140 cm, 80×160 cm' },
-          { label: 'Yarn Counts', value: '12s, 14s, 16s Single & 2/20s, 2/40s Ring-Spun Pile' },
-          { label: 'Fibre Options', value: '100% Organic Cotton, Bamboo-Cotton & EcoVero' },
-        ],
-        highlights: [
-          'Custom jacquard logos, dobby borders, and woven brand labels',
-          'Vat-dyed hospitality whites & colours tested for industrial laundering',
-          'Retail-ready belly-band, ribbon, or export carton packaging',
-        ],
-      },
-    ],
-  },
-  {
     id: 'garments',
-    number: '05',
+    number: '04',
     name: 'Garments',
     divisionTitle: 'OEM & Export Apparel Manufacturing',
     tagline: 'Export-Compliant Essential Apparel & Workwear',
