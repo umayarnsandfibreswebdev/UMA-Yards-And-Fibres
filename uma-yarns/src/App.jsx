@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import Hero from './pages/home/Hero';
 import Heritage from './pages/home/Heritage';
 import ProductShowcase from './pages/home/materials/ProductShowcase';
@@ -6,8 +6,9 @@ import ExportSection from './pages/home/exports/ExportSection';
 import MakingProcess from './pages/home/makingProcess/MakingProcess';
 import Footer from './components/footer/Footer';
 import WhatsAppFloat from './components/whatsapp/WhatsAppFloat';
-import ProductsPage from './pages/products/ProductsPage';
 import { applyRouteSeo } from './utils/seo';
+
+const ProductsPage = lazy(() => import('./pages/products/ProductsPage'));
 
 function parseRouteFromLocation() {
   if (typeof window === 'undefined') {
@@ -143,13 +144,15 @@ export default function App() {
     <div id="top">
       <main>
         {view === 'products' ? (
-          <ProductsPage
-            initialCategoryId={selectedCategory}
-            initialProductId={selectedProduct}
-            onSelectRoute={navigateToProducts}
-            onNavigateHome={navigateToHome}
-            onEnquireProduct={handleEnquireProduct}
-          />
+          <Suspense fallback={<div style={{ minHeight: '100vh', background: '#faf7f1' }} />}>
+            <ProductsPage
+              initialCategoryId={selectedCategory}
+              initialProductId={selectedProduct}
+              onSelectRoute={navigateToProducts}
+              onNavigateHome={navigateToHome}
+              onEnquireProduct={handleEnquireProduct}
+            />
+          </Suspense>
         ) : (
           <>
             <Hero onOpenProducts={() => navigateToProducts('fiber')} />

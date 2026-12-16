@@ -7,6 +7,8 @@ export const PRODUCT_CATEGORIES = [
     tagline: 'Raw, Regenerated & Natural Bast Fibres',
     description:
       'Carefully graded virgin, regenerated, and cottonized bast fibres prepared for open-end and ring-spinning mills worldwide.',
+    seoOverview:
+      'Sourced and processed in Coimbatore, Tamil Nadu, our Fiber Division supplies bulk compressed bales (150–160 kg) of Recycled Cotton Fiber, Recycled Viscose Fiber, Cottonized Hemp, Polyester Break Comber, and Bamboo Fiber for domestic spinning mills across Tiruppur, Erode, and Karur as well as global FCL exports.',
     heroImage: '/products/recycled-100-cotton.jpg',
     subFilters: [
       { id: 'all', label: 'All Fibres' },
@@ -148,6 +150,8 @@ export const PRODUCT_CATEGORIES = [
     tagline: 'Ring-Spun, Compact, Vortex & Natural Blend Yarns',
     description:
       'Precision-spun greige, cellulosic, and natural bast yarns engineered for weaving, knitting, and sustainable textile production.',
+    seoOverview:
+      'Manufactured in Coimbatore’s spinning belt across Ne 2s to Ne 100s & 2-ply counts (CSP 1100–6000), our Yarns Division supplies bulk ring-spun, combed compact, SIRO compact, vortex, and open-end yarns in 100% cotton, viscose, modal, bamboo, linen, hemp, and PC/CV blends for weaving and knitting buyers across Tamil Nadu, India, and worldwide.',
     heroImage: '/products/greige-cotton-yarn.jpg',
     subFilters: [
       { id: 'all', label: 'All Yarns' },
@@ -398,6 +402,8 @@ export const PRODUCT_CATEGORIES = [
     tagline: 'Woven Greige, Yarn-Dyed & Circular Knitted Fabrics',
     description:
       'Loomstate industrial greige, stretch twills, and circular knits inspected to 4-point international standards.',
+    seoOverview:
+      'With 50,000+ metres monthly capacity across air-jet, rapier, and circular knitting machines (44"–120" width, 90–340 GSM), our Fabrics Division delivers bulk 100% cotton greige, polyester greige, lycra stretch, linen, nylon, yarn-dyed, and bamboo fabrics across Tiruppur, Karur, Mumbai, Delhi NCR, and export ports.',
     heroImage: '/products/100-cotton-greige.jpg',
     subFilters: [
       { id: 'all', label: 'All Fabrics' },
@@ -608,6 +614,8 @@ export const PRODUCT_CATEGORIES = [
     tagline: 'Export-Compliant Essential Apparel & Workwear',
     description:
       'Vertically integrated cut-and-sew production utilizing our in-house yarn-dyed, linen-blend, and heavy twill fabrics under international social compliance.',
+    seoOverview:
+      'From Coimbatore mill fabric to finished OEM/ODM apparel, our Garments Division manufactures bulk boxer shorts, pyjamas, kurtas, and industrial aprons in cotton, linen, bamboo, and modal blends with custom private-label packing for Indian wholesalers and international retail importers.',
     heroImage: '/products/loungewear-essentials.jpg',
     products: [
       {

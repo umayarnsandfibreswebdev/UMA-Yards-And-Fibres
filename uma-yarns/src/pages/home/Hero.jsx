@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import UmaRotatingLogo from '../../components/logo/UmaRotatingLogo';
 import './Hero.css';
 
-const HERO_IMAGE = '/hero-image.png';
+const HERO_IMAGE = '/hero-image.webp';
 
 const ACTIVE_MATERIAL = {
   id: 'cotton-greige',
@@ -351,6 +351,8 @@ export default function Hero({ onOpenProducts }) {
             src={HERO_IMAGE}
             alt={ACTIVE_MATERIAL.name}
             className={`hero-cloth-photo ${photoVisible ? 'is-visible' : ''}`}
+            fetchPriority="high"
+            decoding="async"
             onLoad={() => setPhotoVisible(true)}
             onError={() => setPhotoVisible(false)}
           />
@@ -465,9 +467,10 @@ export default function Hero({ onOpenProducts }) {
           </h1>
 
           <p className="hero-subcopy">
-            Precision ring-spun yarns, greige loomstate fabrics, and custom bamboo &amp;
-            linen blends engineered for global garment houses, home-textile exporters,
-            and industrial weaving mills.
+            <strong>
+              Bulk Yarn, Recycled Fibre, Greige Fabric &amp; Garment Manufacturer in
+              Coimbatore, Tamil Nadu.
+            </strong>{' '}
           </p>
 
           <div className="hero-actions">

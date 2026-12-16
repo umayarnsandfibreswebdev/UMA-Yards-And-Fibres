@@ -42,7 +42,7 @@ function buildDivisionHtml(cat) {
     .map(
       (p) => `
       <article>
-        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)} — Bulk ${escapeHtml(cat.name)} Coimbatore" />
+        <img src="${escapeHtml(p.image)}" alt="Bulk ${escapeHtml(p.name)}${p.subtitle ? ` — ${escapeHtml(p.subtitle)}` : ''} | Uma Yarns &amp; Fibres Coimbatore" width="400" height="400" />
         <h2><a href="/products/${escapeHtml(cat.id)}/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a></h2>
         <p>${escapeHtml(p.specLine || p.subtitle || '')}</p>
       </article>`
@@ -54,6 +54,7 @@ function buildDivisionHtml(cat) {
       <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>Products</span> / <span>${escapeHtml(cat.name)}</span></nav>
       <h1>${escapeHtml(cat.divisionTitle || cat.name)}</h1>
       <p>${escapeHtml(cat.description)}</p>
+      ${cat.seoOverview ? `<p>${escapeHtml(cat.seoOverview)}</p>` : ''}
       <section>${cards}</section>
     </main>
   `.trim();

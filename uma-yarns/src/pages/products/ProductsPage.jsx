@@ -292,6 +292,9 @@ export default function ProductsPage({
             {activeCategory.divisionTitle || activeCategory.title}
           </h1>
           <p className="prod-division-subtitle">{activeCategory.description}</p>
+          {activeCategory.seoOverview && (
+            <p className="prod-division-seo">{activeCategory.seoOverview}</p>
+          )}
         </header>
 
         {/* 2-Column Horizontal Product Cards Grid */}
@@ -304,7 +307,9 @@ export default function ProductsPage({
               <div className="prod-card-media">
                 <img
                   src={prod.image}
-                  alt={prod.name}
+                  alt={`Bulk ${prod.name}${prod.subtitle ? ` — ${prod.subtitle}` : ''} | Uma Yarns & Fibres Coimbatore`}
+                  width="400"
+                  height="400"
                   className="prod-card-img"
                   loading="lazy"
                 />
@@ -382,7 +387,9 @@ export default function ProductsPage({
                 <div className="prod-dropbox-frame">
                   <img
                     src={detailProduct.image}
-                    alt={detailProduct.name}
+                    alt={`Bulk ${detailProduct.name}${detailProduct.subtitle ? ` — ${detailProduct.subtitle}` : ''} | Uma Yarns & Fibres Coimbatore`}
+                    width="640"
+                    height="640"
                     className="prod-dropbox-img"
                   />
                   <div className="prod-dropbox-caption">

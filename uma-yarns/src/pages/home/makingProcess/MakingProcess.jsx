@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { PROCESS_STAGES as STAGES } from './makingProcessData';
-import MakingProcessScene from './MakingProcessScene';
 import './MakingProcess.css';
+
+const MakingProcessScene = lazy(() => import('./MakingProcessScene'));
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -17,11 +18,29 @@ function getReachedStageIndex(p) {
 }
 
 export default function MakingProcess() {
+  const sectionRef = useRef(null);
   const trackRef = useRef(null);
   const progressRef = useRef(0);
   const captionRefs = useRef([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [reachedIndex, setReachedIndex] = useState(-1);
+  const [sceneReady, setSceneReady] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || sceneReady) return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setSceneReady(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [sceneReady]);
 
   useEffect(() => {
     let raf = null;
@@ -61,6 +80,7 @@ export default function MakingProcess() {
 
   return (
     <section
+      ref={sectionRef}
       id="process"
       className="making-section"
       aria-label="Manufacturing and Spinning Process"
@@ -80,10 +100,14 @@ export default function MakingProcess() {
           </header>
 
           <div className="making-scene-wrap">
-            <MakingProcessScene
-              progressRef={progressRef}
-              captionRefs={captionRefs}
-            />
+            {sceneReady && (
+              <Suspense fallback={null}>
+                <MakingProcessScene
+                  progressRef={progressRef}
+                  captionRefs={captionRefs}
+                />
+              </Suspense>
+            )}
 
             <div className="making-scene-hud" aria-hidden="true">
               <span className="making-scene-stage-tag">

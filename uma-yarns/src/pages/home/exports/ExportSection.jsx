@@ -1,10 +1,29 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { EXPORT_MARKETS } from './exportsData';
-import ExportGlobeCanvas from './ExportGlobeCanvas';
 import './ExportSection.css';
 
+const ExportGlobeCanvas = lazy(() => import('./ExportGlobeCanvas'));
+
 export default function ExportSection() {
+  const sectionRef = useRef(null);
   const [selectedId, setSelectedId] = useState(null);
+  const [globeReady, setGlobeReady] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || globeReady) return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setGlobeReady(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [globeReady]);
 
   const activeMarket = EXPORT_MARKETS.find((m) => m.id === selectedId);
 
@@ -14,6 +33,7 @@ export default function ExportSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="exports"
       className="exports-section"
       aria-label="Global Presence and Export Markets"
@@ -30,10 +50,16 @@ export default function ExportSection() {
         </header>
 
         <div className="exports-stage">
-          <ExportGlobeCanvas
-            selectedId={selectedId}
-            onSelectMarket={handleToggleMarket}
-          />
+          {globeReady ? (
+            <Suspense fallback={<div className="exports-globe-placeholder" />}>
+              <ExportGlobeCanvas
+                selectedId={selectedId}
+                onSelectMarket={handleToggleMarket}
+              />
+            </Suspense>
+          ) : (
+            <div className="exports-globe-placeholder" />
+          )}
 
           <div className="exports-copy-col">
             <h3 className="exports-subhead">

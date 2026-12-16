@@ -336,6 +336,13 @@
   color: var(--ink-taupe);
 }
 
+.prod-division-seo {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 74ch;
+}
+
 .prod-subfilter-row {
   display: flex;
   flex-wrap: wrap;

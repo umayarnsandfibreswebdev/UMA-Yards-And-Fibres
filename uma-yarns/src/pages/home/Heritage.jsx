@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './Heritage.css';
 
-const HERITAGE_IMAGE = '/heritage-mill.png';
+const HERITAGE_IMAGE = '/heritage-mill.webp';
 
 const CAPABILITY_PILLARS = [
   {
@@ -211,17 +211,18 @@ export default function Heritage() {
             </h2>
 
             <p className="heritage-lead">
-              For over four decades, Uma Yarns &amp; Fibres has operated as a dedicated
-              B2B textile manufacturing partner—supplying raw natural fibres, precision
-              ring-spun yarns, greige fabrics, towels, and finished garments to mills and
-              apparel houses worldwide.
+              For over 45 years in the Coimbatore spinning belt, Uma Yarns &amp; Fibres has
+              operated as a dedicated B2B textile manufacturer—supplying bulk recycled
+              fibres, precision yarns (Ne 2s–100s / 1/6–1/120), 50,000+ m/month of greige
+              and knitted fabrics, and OEM garments with an 80% global export share.
             </p>
 
             <p className="heritage-body-copy">
-              Every specification is managed from raw bale selection to container dispatch.
-              By combining South India’s deep spinning expertise with strict laboratory
-              quality control and globally recognised sustainability certifications, we give
-              procurement teams predictable quality across repeat production runs.
+              Every lot is managed from raw bale selection to container-load and bale-level
+              MOQ dispatch. We serve domestic Tamil Nadu &amp; pan-India textile hubs
+              (Tiruppur, Karur, Erode, Mumbai, Delhi NCR) and international importers via
+              Tuticorin and Chennai ports with GOTS, GRS, BCI, OCS, and OEKO-TEX certified
+              quality.
             </p>
           </div>
 
@@ -239,6 +240,8 @@ export default function Heritage() {
                     src={HERITAGE_IMAGE}
                     alt="Uma Yarns and Fibres sunlit ring-spinning unit in Coimbatore"
                     className="heritage-photo"
+                    loading="lazy"
+                    decoding="async"
                     onError={() => setImgError(true)}
                   />
                 ) : (
