@@ -8,7 +8,7 @@ export const PRODUCT_CATEGORIES = [
     description:
       'Carefully graded virgin, regenerated, and cottonized bast fibres prepared for open-end and ring-spinning mills worldwide.',
     seoOverview:
-      'Sourced and processed in Coimbatore, Tamil Nadu, our Fiber Division supplies bulk compressed bales (150–160 kg) of Recycled Cotton Fiber, Recycled Viscose Fiber, Cottonized Hemp, Polyester Break Comber, and Bamboo Fiber for domestic spinning mills across Tiruppur, Erode, and Karur as well as global FCL exports.',
+      'Sourced and processed in Coimbatore, Tamil Nadu, our Fiber Division supplies bulk compressed bales (150–160 kg) of Recycled Cotton Fiber, Recycled Viscose Fiber, Cottonized Hemp, Polyester Break Comber, and Bamboo Fiber for domestic spinning mills as well as global FCL exports.',
     heroImage: '/products/recycled-100-cotton.jpg',
     subFilters: [
       { id: 'all', label: 'All Fibres' },
@@ -403,7 +403,7 @@ export const PRODUCT_CATEGORIES = [
     description:
       'Loomstate industrial greige, stretch twills, and circular knits inspected to 4-point international standards.',
     seoOverview:
-      'With 50,000+ metres monthly capacity across air-jet, rapier, and circular knitting machines (44"–120" width, 90–340 GSM), our Fabrics Division delivers bulk 100% cotton greige, polyester greige, lycra stretch, linen, nylon, yarn-dyed, and bamboo fabrics across Tiruppur, Karur, Mumbai, Delhi NCR, and export ports.',
+      'With 50,000+ metres monthly capacity across air-jet, rapier, and circular knitting machines (44"–120" width, 90–340 GSM), our Fabrics Division delivers bulk 100% cotton greige, polyester greige, lycra stretch, linen, nylon, yarn-dyed, and bamboo fabrics.',
     heroImage: '/products/100-cotton-greige.jpg',
     subFilters: [
       { id: 'all', label: 'All Fabrics' },

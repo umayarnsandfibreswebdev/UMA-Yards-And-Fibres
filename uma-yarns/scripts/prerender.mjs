@@ -54,8 +54,8 @@ function buildDivisionHtml(cat) {
       <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>Products</span> / <span>${escapeHtml(cat.name)}</span></nav>
       <h1>${escapeHtml(cat.divisionTitle || cat.name)}</h1>
       <p>${escapeHtml(cat.description)}</p>
-      ${cat.seoOverview ? `<p>${escapeHtml(cat.seoOverview)}</p>` : ''}
       <section>${cards}</section>
+      ${cat.seoOverview ? `<p>${escapeHtml(cat.seoOverview)}</p>` : ''}
     </main>
   `.trim();
 }

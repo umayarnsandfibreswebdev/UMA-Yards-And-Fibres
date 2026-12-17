@@ -8,7 +8,7 @@ const HOME_SEO = {
   description:
     'UMA Yarns & Fibres is a bulk textile manufacturer in Coimbatore, Tamil Nadu, India supplying recycled cotton & viscose fibres, ring-spun & compact yarns, greige & knitted fabrics, and OEM garments worldwide.',
   canonical: `${SITE_URL}/`,
-  ogImage: `${SITE_URL}/hero-image.png`,
+  ogImage: `${SITE_URL}/hero-og.jpg`,
 };
 
 function buildOrganizationNode() {
@@ -19,7 +19,7 @@ function buildOrganizationNode() {
     alternateName: 'UMA Yarns & Fibres',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/uma-logo.webp`,
-    image: `${SITE_URL}/hero-image.png`,
+    image: `${SITE_URL}/hero-og.jpg`,
     description: HOME_SEO.description,
     telephone: '+91-96007-18522',
     email: ['Gautham@umayarnsandfibres.com', 'Umayarnsandfibres@gmail.com'],
@@ -54,7 +54,7 @@ export function getRouteSeo({ view = 'home', categoryId = 'fiber', productId = n
     const url = `${SITE_URL}/products/${category.id}/${product.id}`;
     const imgUrl = product.image?.startsWith('http')
       ? product.image
-      : `${SITE_URL}${product.image || '/hero-image.png'}`;
+      : `${SITE_URL}${product.image || '/hero-og.jpg'}`;
 
     const additionalProperty = (product.specs || []).map((s) => ({
       '@type': 'PropertyValue',
@@ -116,7 +116,7 @@ export function getRouteSeo({ view = 'home', categoryId = 'fiber', productId = n
   const divUrl = `${SITE_URL}/products/${category.id}`;
   const divImg = category.heroImage
     ? `${SITE_URL}${category.heroImage}`
-    : `${SITE_URL}/hero-image.png`;
+    : `${SITE_URL}/hero-og.jpg`;
 
   return {
     title: `${category.name} Division — Bulk ${category.divisionTitle} | UMA Yarns & Fibres Coimbatore`,

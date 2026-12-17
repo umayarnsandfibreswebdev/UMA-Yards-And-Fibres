@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PRODUCT_CATEGORIES } from './productsData';
 import UmaRotatingLogo from '../../components/logo/UmaRotatingLogo';
 import './ProductsPage.css';
@@ -12,6 +12,10 @@ export default function ProductsPage({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
+  const shellRef = useRef(null);
+  const pillRefs = useRef([]);
+  const [gliderStyle, setGliderStyle] = useState(null);
+  const [gliderMoving, setGliderMoving] = useState(false);
   const [activeCategoryId, setActiveCategoryId] = useState(initialCategoryId);
   const [activeSubFilter, setActiveSubFilter] = useState('all');
   const [selectedDetail, setSelectedDetail] = useState(() => {
@@ -37,6 +41,25 @@ export default function ProductsPage({
   const activeCategory =
     PRODUCT_CATEGORIES.find((c) => c.id === activeCategoryId) ||
     PRODUCT_CATEGORIES[0];
+
+  useLayoutEffect(() => {
+    const activeIdx = PRODUCT_CATEGORIES.findIndex(
+      (c) => c.id === activeCategory.id
+    );
+    const updateGlider = () => {
+      const btn = pillRefs.current[activeIdx];
+      if (!btn) return;
+      setGliderStyle({
+        width: btn.offsetWidth,
+        height: btn.offsetHeight,
+        x: btn.offsetLeft,
+        y: btn.offsetTop,
+      });
+    };
+    updateGlider();
+    window.addEventListener('resize', updateGlider);
+    return () => window.removeEventListener('resize', updateGlider);
+  }, [activeCategory.id]);
 
   if (prevInitialProd !== initialProductId) {
     setPrevInitialProd(initialProductId);
@@ -74,6 +97,10 @@ export default function ProductsPage({
       : activeCategory.products.filter((p) => p.subFilter === activeSubFilter);
 
   const handleSelectCategory = (cat) => {
+    if (cat.id !== activeCategoryId) {
+      setGliderMoving(true);
+      setTimeout(() => setGliderMoving(false), 360);
+    }
     setActiveCategoryId(cat.id);
     setActiveSubFilter('all');
     setSelectedDetail(null);
@@ -101,6 +128,101 @@ export default function ProductsPage({
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [menuOpen]);
+
+  useEffect(() => {
+    const shell = shellRef.current;
+    if (!shell) return undefined;
+    const reduceMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return undefined;
+
+    const MAX_PULL = 64;
+    let pull = 0;
+    let snapTimer = null;
+    let touchStartY = null;
+
+    const applyPull = (rawPull, animate = false) => {
+      const sign = rawPull >= 0 ? 1 : -1;
+      const abs = Math.abs(rawPull);
+      const damped = sign * MAX_PULL * (1 - 1 / (1 + abs / (MAX_PULL * 1.4)));
+      shell.style.transition = animate
+        ? 'transform 0.55s cubic-bezier(0.22, 1.38, 0.36, 1)'
+        : 'none';
+      shell.style.transform =
+        Math.abs(damped) < 0.25 ? '' : `translate3d(0, ${damped.toFixed(1)}px, 0)`;
+    };
+
+    const release = () => {
+      pull = 0;
+      applyPull(0, true);
+    };
+
+    const getScrollY = () =>
+      window.scrollY ||
+      document.documentElement.scrollTop ||
+      document.body.scrollTop ||
+      0;
+
+    const getMaxScroll = () =>
+      Math.max(
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight
+      ) - window.innerHeight;
+
+    const atTop = () => getScrollY() <= 1;
+    const atBottom = () => getScrollY() >= Math.max(0, getMaxScroll()) - 2;
+
+    const onWheel = (e) => {
+      if (selectedDetail) return;
+      const dy = e.deltaY;
+      if ((dy < 0 && atTop()) || (dy > 0 && atBottom())) {
+        pull = Math.max(-240, Math.min(240, pull - dy * 0.45));
+        applyPull(pull, false);
+        clearTimeout(snapTimer);
+        snapTimer = setTimeout(release, 130);
+      } else if (pull !== 0) {
+        clearTimeout(snapTimer);
+        release();
+      }
+    };
+
+    const onTouchStart = (e) => {
+      if (selectedDetail || !e.touches[0]) return;
+      touchStartY = e.touches[0].clientY;
+    };
+
+    const onTouchMove = (e) => {
+      if (selectedDetail || touchStartY === null || !e.touches[0]) return;
+      const dy = e.touches[0].clientY - touchStartY;
+      if ((dy > 0 && atTop()) || (dy < 0 && atBottom())) {
+        pull = Math.max(-240, Math.min(240, dy * 0.55));
+        applyPull(pull, false);
+      }
+    };
+
+    const onTouchEnd = () => {
+      touchStartY = null;
+      if (pull !== 0) release();
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
+
+    return () => {
+      clearTimeout(snapTimer);
+      shell.style.transform = '';
+      shell.style.transition = '';
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchEnd);
+    };
+  }, [selectedDetail]);
 
   const handleGoToHomeSection = (sectionId) => {
     setMenuOpen(false);
@@ -245,7 +367,7 @@ export default function ProductsPage({
         </div>
       </header>
 
-      <main className="products-shell">
+      <main ref={shellRef} className="products-shell">
         {/* Breadcrumb */}
         <nav className="prod-breadcrumb" aria-label="Breadcrumb">
           <button
@@ -263,17 +385,31 @@ export default function ProductsPage({
           </span>
         </nav>
 
-        {/* Capsule Division Switcher (01 · FIBER ... 05 · GARMENTS) */}
+        {/* Capsule Division Switcher (01 · FIBER ... 04 · GARMENTS) */}
         <div
           className="prod-division-rail"
           role="tablist"
           aria-label="Product Divisions"
         >
-          {PRODUCT_CATEGORIES.map((cat) => {
+          {gliderStyle && (
+            <span
+              className={`prod-division-glider${gliderMoving ? ' is-moving' : ''}`}
+              aria-hidden="true"
+              style={{
+                width: `${gliderStyle.width}px`,
+                height: `${gliderStyle.height}px`,
+                transform: `translate3d(${gliderStyle.x}px, ${gliderStyle.y}px, 0)`,
+              }}
+            />
+          )}
+          {PRODUCT_CATEGORIES.map((cat, idx) => {
             const isSelected = cat.id === activeCategory.id;
             return (
               <button
                 key={cat.id}
+                ref={(el) => {
+                  pillRefs.current[idx] = el;
+                }}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
@@ -292,9 +428,6 @@ export default function ProductsPage({
             {activeCategory.divisionTitle || activeCategory.title}
           </h1>
           <p className="prod-division-subtitle">{activeCategory.description}</p>
-          {activeCategory.seoOverview && (
-            <p className="prod-division-seo">{activeCategory.seoOverview}</p>
-          )}
         </header>
 
         {/* 2-Column Horizontal Product Cards Grid */}
@@ -338,12 +471,18 @@ export default function ProductsPage({
                   onClick={() => handleOpenSpecs(prod)}
                 >
                   <span>View Technical Specs</span>
-                  <span aria-hidden="true">→</span>
+                  <span className="prod-card-btn-arrow" aria-hidden="true">
+                    →
+                  </span>
                 </button>
               </div>
             </article>
           ))}
         </section>
+
+        {activeCategory.seoOverview && (
+          <p className="prod-division-seo">{activeCategory.seoOverview}</p>
+        )}
       </main>
 
       {/* Drop-Box Modal for Selected Product Details & Image */}
@@ -388,8 +527,6 @@ export default function ProductsPage({
                   <img
                     src={detailProduct.image}
                     alt={`Bulk ${detailProduct.name}${detailProduct.subtitle ? ` — ${detailProduct.subtitle}` : ''} | Uma Yarns & Fibres Coimbatore`}
-                    width="640"
-                    height="640"
                     className="prod-dropbox-img"
                   />
                   <div className="prod-dropbox-caption">

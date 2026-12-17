@@ -135,6 +135,8 @@ const INITIAL_ENQUIRY = {
 export default function Hero({ onOpenProducts }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
+  const sentTimerRef = useRef(null);
+  const [justSent, setJustSent] = useState(false);
   const [photoVisible, setPhotoVisible] = useState(true);
   const [canvasFallbackSrc, setCanvasFallbackSrc] = useState('');
 
@@ -291,18 +293,33 @@ export default function Hero({ onOpenProducts }) {
     setLoupePos((prev) => ({ ...prev, visible: false }));
   };
 
+  useEffect(() => {
+    return () => {
+      if (sentTimerRef.current) clearTimeout(sentTimerRef.current);
+    };
+  }, []);
+
   const openEnquiryDrawer = () => {
+    if (sentTimerRef.current) clearTimeout(sentTimerRef.current);
+    setJustSent(false);
     setSubmittedRef('');
     setEnquiryOpen(true);
   };
 
   const handleEnquirySubmit = (e) => {
     e.preventDefault();
+    if (justSent) return;
+    setJustSent(true);
     const refId = `UYF-${Math.floor(100000 + Math.random() * 900000)}`;
-    setSubmittedRef(refId);
+    sentTimerRef.current = setTimeout(() => {
+      setSubmittedRef(refId);
+      setJustSent(false);
+    }, 950);
   };
 
   const handleCloseDrawer = () => {
+    if (sentTimerRef.current) clearTimeout(sentTimerRef.current);
+    setJustSent(false);
     setEnquiryOpen(false);
     if (submittedRef) {
       setFormState(INITIAL_ENQUIRY);
@@ -452,7 +469,7 @@ export default function Hero({ onOpenProducts }) {
             className="hero-nav-cta"
             onClick={openEnquiryDrawer}
           >
-            Business Enquiry
+            Enquire
           </button>
         </div>
       </header>
@@ -716,8 +733,33 @@ export default function Hero({ onOpenProducts }) {
                     />
                   </div>
 
-                  <button type="submit" className="drawer-submit">
-                    Send B2B Enquiry →
+                  <button
+                    type="submit"
+                    className={`drawer-submit ${justSent ? 'is-sent' : ''}`}
+                    disabled={justSent}
+                    aria-live="polite"
+                  >
+                    {justSent ? (
+                      <span className="drawer-submit-sent">
+                        <svg
+                          className="drawer-sent-check"
+                          width="17"
+                          height="17"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        <span>Sent</span>
+                      </span>
+                    ) : (
+                      'Send B2B Enquiry →'
+                    )}
                   </button>
                 </form>
               )}
