@@ -137,7 +137,7 @@ function injectRouteIntoTemplate(templateHtml, route, bodyHtml) {
     `<script id="uma-route-jsonld" type="application/ld+json">${ldPayload}</script>`
   );
 
-  html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
+  html = html.replace('<div id="root"></div>', `<div id="root"><div class="uma-ssr-shell">${bodyHtml}</div></div>`);
   return html;
 }
 

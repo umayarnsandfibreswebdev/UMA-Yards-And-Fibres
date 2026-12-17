@@ -1085,6 +1085,15 @@
 }
 
 @media (max-width: 640px) {
+  .hero-warm-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(246, 241, 231, 0.56) 0%,
+        rgba(246, 241, 231, 0.28) 52%,
+        rgba(246, 241, 231, 0.52) 100%
+      );
+  }
   .hero-shell {
     padding-top: 56px;
   }
