@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import Hero from './pages/home/Hero';
 import Heritage from './pages/home/Heritage';
 import ProductShowcase from './pages/home/materials/ProductShowcase';
@@ -167,6 +168,7 @@ export default function App() {
       </main>
       <Footer onOpenEnquiry={handleOpenEnquiry} />
       <WhatsAppFloat />
+      <Analytics />
     </div>
   );
 }
