@@ -223,9 +223,14 @@ export default function ExportGlobeCanvas({ selectedId, onSelectMarket }) {
     globe.lights([ambient, keyLight, rimLight]);
 
     const controls = globe.controls();
-    controls.enableZoom = true;
+    controls.enableZoom = false;
     controls.autoRotate = false;
     controls.autoRotateSpeed = 0;
+
+    if (typeof globe.renderer === 'function') {
+      const r = globe.renderer();
+      r?.setPixelRatio?.(Math.min(window.devicePixelRatio || 1, 1.5));
+    }
 
     // Start centered on Coimbatore & Indian Ocean trade routes
     globe.pointOfView({ lat: 12, lng: 80, altitude: 1.9 }, 0);
@@ -245,9 +250,22 @@ export default function ExportGlobeCanvas({ selectedId, onSelectMarket }) {
     const ro = new ResizeObserver(resize);
     ro.observe(el);
 
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          globe.resumeAnimation?.();
+        } else {
+          globe.pauseAnimation?.();
+        }
+      },
+      { rootMargin: '80px 0px' }
+    );
+    io.observe(el);
+
     globeRef.current = globe;
 
     return () => {
+      io.disconnect();
       ro.disconnect();
       el.removeEventListener('pointerdown', onPointerDown);
       if (typeof globe._destructor === 'function') {
