@@ -221,22 +221,13 @@ function GentleClothCanvas({ item }) {
   );
 }
 
-export default function ProductShowcase({ onEnquireProduct }) {
+export default function ProductShowcase() {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   const visibleProducts =
     selectedCategory === 'All'
       ? PRODUCTS
       : PRODUCTS.filter((p) => p.category === selectedCategory);
-
-  const handleEnquire = (item) => {
-    if (typeof onEnquireProduct === 'function') {
-      onEnquireProduct(item);
-    } else {
-      const el = document.getElementById('contact') || document.getElementById('top');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <section
@@ -286,18 +277,8 @@ export default function ProductShowcase({ onEnquireProduct }) {
               <GentleClothCanvas item={item} />
 
               <div className="showcase-meta">
-                <span className="showcase-spec">{item.spec}</span>
                 <h3 className="showcase-title">{item.title}</h3>
                 <p className="showcase-desc">{item.description}</p>
-
-                <button
-                  type="button"
-                  className="showcase-card-btn"
-                  onClick={() => handleEnquire(item)}
-                >
-                  <span>Enquire Quality</span>
-                  <span aria-hidden="true">→</span>
-                </button>
               </div>
             </article>
           ))}

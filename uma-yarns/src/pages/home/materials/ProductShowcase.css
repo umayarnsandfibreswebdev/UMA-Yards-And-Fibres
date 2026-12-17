@@ -167,19 +167,11 @@
 }
 
 .showcase-meta {
-  padding: 0 0.45rem 0.55rem;
+  padding: 0 0.45rem 0.45rem;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
   flex: 1;
-}
-
-.showcase-spec {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-terracotta);
 }
 
 .showcase-title {
@@ -194,31 +186,6 @@
   font-size: 0.92rem;
   line-height: 1.6;
   color: var(--ink-taupe);
-  margin-bottom: 0.5rem;
-}
-
-.showcase-card-btn {
-  margin-top: auto;
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 1rem;
-  border-radius: 999px;
-  background: var(--bg-ivory);
-  border: 1px solid var(--border-warm);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-espresso);
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-
-.showcase-card-btn:hover {
-  background: var(--accent-terracotta);
-  border-color: var(--accent-terracotta);
-  color: var(--bg-ivory);
 }
 
 /* ---------- Responsive ---------- */
@@ -241,9 +208,41 @@
 
 @media (max-width: 580px) {
   .showcase-section {
-    padding: 4rem 1.25rem;
+    padding: 3.25rem 0.75rem;
   }
   .showcase-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .showcase-card {
+    border-radius: 12px;
+    padding: 6px;
+    gap: 0.55rem;
+  }
+  .showcase-canvas-wrap {
+    aspect-ratio: 3 / 4;
+    border-radius: 9px;
+  }
+  .showcase-badge {
+    top: 0.45rem;
+    left: 0.45rem;
+    padding: 0.2rem 0.45rem;
+    font-size: 0.54rem;
+  }
+  .showcase-meta {
+    padding: 0 0.25rem 0.3rem;
+    gap: 0.28rem;
+  }
+  .showcase-title {
+    font-size: 0.96rem;
+    line-height: 1.18;
+  }
+  .showcase-desc {
+    font-size: 0.72rem;
+    line-height: 1.38;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }

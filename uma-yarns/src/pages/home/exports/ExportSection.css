@@ -228,9 +228,44 @@
 
 @media (max-width: 640px) {
   .exports-section {
-    padding: 4rem 1.25rem;
+    padding: 3.25rem 1rem;
+  }
+  .exports-stage {
+    gap: 1.5rem;
+  }
+  .exports-subhead {
+    font-size: 1.6rem;
+    line-height: 1.15;
+  }
+  .exports-body {
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+  .exports-markets-nav {
+    gap: 0.45rem;
+  }
+  .exports-pipe {
+    display: none;
+  }
+  .exports-market-item {
+    gap: 0;
   }
   .exports-market-btn {
-    font-size: 1.12rem;
+    font-size: 0.9rem;
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-warm);
+    background: rgba(250, 247, 241, 0.75);
+  }
+  .exports-market-btn.is-active {
+    background: var(--accent-terracotta);
+    border-color: var(--accent-terracotta);
+    color: var(--bg-ivory);
+  }
+  .exports-route-note {
+    padding-top: 0.75rem;
+  }
+  .exports-route-detail {
+    font-size: 0.86rem;
   }
 }
