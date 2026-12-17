@@ -159,26 +159,6 @@ export default function Hero({ onOpenProducts }) {
 
   const heroRef = useRef(null);
   const canvasRef = useRef(null);
-  const turbulenceRef = useRef(null);
-
-  // Continuous gentle SVG cloth billowing wave animation
-  useEffect(() => {
-    let frameId;
-    let t = 0;
-
-    const animateWave = () => {
-      t += 0.008;
-      if (turbulenceRef.current) {
-        const freqX = (0.0065 + Math.sin(t) * 0.0014).toFixed(5);
-        const freqY = (0.011 + Math.cos(t * 0.85) * 0.0018).toFixed(5);
-        turbulenceRef.current.setAttribute('baseFrequency', `${freqX} ${freqY}`);
-      }
-      frameId = requestAnimationFrame(animateWave);
-    };
-
-    frameId = requestAnimationFrame(animateWave);
-    return () => cancelAnimationFrame(frameId);
-  }, []);
 
   // Render fallback canvas once on mount
   useEffect(() => {
@@ -337,29 +317,6 @@ export default function Hero({ onOpenProducts }) {
       onMouseLeave={handlePointerLeave}
       aria-label="Uma Yarns and Fibres Hero"
     >
-      {/* Hidden SVG Cloth Billowing Displacement Filter */}
-      <svg className="hero-svg-defs" aria-hidden="true">
-        <defs>
-          <filter id="uma-cloth-billow" x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence
-              ref={turbulenceRef}
-              type="fractalNoise"
-              baseFrequency="0.0065 0.011"
-              numOctaves="2"
-              seed="4"
-              result="waveNoise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="waveNoise"
-              scale="18"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      </svg>
-
       {/* Full-Bleed Tactile Fabric Background Stage */}
       <div className="hero-stage" aria-hidden="true">
         <div className="hero-cloth-plane">

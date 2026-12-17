@@ -103,13 +103,14 @@ function GentleClothCanvas({ item }) {
     if (!ctx) return;
 
     let rafId = 0;
+    let isVisible = true;
     let width = 300;
     let height = 400;
     let t = Math.random() * 10;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = Math.max(120, rect.width);
       height = Math.max(160, rect.height);
       canvas.width = Math.round(width * dpr);
@@ -179,12 +180,31 @@ function GentleClothCanvas({ item }) {
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 
-      rafId = requestAnimationFrame(draw);
+      if (isVisible) {
+        rafId = requestAnimationFrame(draw);
+      } else {
+        rafId = 0;
+      }
     };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !rafId) {
+          rafId = requestAnimationFrame(draw);
+        } else if (!isVisible && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { rootMargin: '120px 0px' }
+    );
+    io.observe(canvas);
 
     rafId = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(rafId);
+      io.disconnect();
       ro.disconnect();
     };
   }, [item]);

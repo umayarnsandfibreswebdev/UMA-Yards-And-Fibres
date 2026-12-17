@@ -276,7 +276,7 @@ export default function MakingProcessScene({ progressRef, captionRefs }) {
     const motion = reduceMotion ? 0 : 1;
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -378,26 +378,21 @@ export default function MakingProcessScene({ progressRef, captionRefs }) {
     wrap.addEventListener('pointerleave', onLeave);
 
     let visible = true;
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (!visible) {
-        stations.forEach((st) => st.card.setPlaying(false));
-      }
-    });
-    io.observe(canvas);
-
+    let raf = null;
     const look = new THREE.Vector3(0, 0, 0);
     const camTarget = new THREE.Vector3(0, 0, 9.5);
     const projVec = new THREE.Vector3();
     let clock = 0;
     let last = performance.now();
-    let raf = null;
 
     const frame = (now) => {
+      if (!visible) {
+        raf = null;
+        return;
+      }
       raf = requestAnimationFrame(frame);
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      if (!visible) return;
 
       clock += dt * motion;
       const p = clamp(progressRef.current || 0, 0, 1);
@@ -487,6 +482,24 @@ export default function MakingProcessScene({ progressRef, captionRefs }) {
         });
       }
     };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) {
+          last = performance.now();
+          if (raf === null) raf = requestAnimationFrame(frame);
+        } else {
+          if (raf !== null) {
+            cancelAnimationFrame(raf);
+            raf = null;
+          }
+          stations.forEach((st) => st.card.setPlaying(false));
+        }
+      },
+      { rootMargin: '120px 0px' }
+    );
+    io.observe(canvas);
 
     raf = requestAnimationFrame(frame);
 
