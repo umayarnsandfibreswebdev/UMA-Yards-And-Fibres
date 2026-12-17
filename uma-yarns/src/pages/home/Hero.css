@@ -6,7 +6,7 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
-  padding-top: 68px;
+  padding-top: calc(68px + var(--banner-h, 0px));
   box-sizing: border-box;
   background-color: var(--bg-alabaster);
   color: var(--ink-espresso);
@@ -140,7 +140,7 @@
 
 .hero-nav {
   position: fixed;
-  top: 0;
+  top: var(--banner-h, 0px);
   left: 0;
   right: 0;
   z-index: 50;
@@ -1058,7 +1058,7 @@
 
 @media (max-width: 1120px) {
   .hero-shell {
-    padding-top: 60px;
+    padding-top: calc(60px + var(--banner-h, 0px));
   }
   .hero-nav {
     display: grid;
@@ -1095,7 +1095,7 @@
       );
   }
   .hero-shell {
-    padding-top: 56px;
+    padding-top: calc(56px + var(--banner-h, 0px));
   }
   .hero-nav {
     height: 56px;

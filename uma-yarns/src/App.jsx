@@ -6,6 +6,7 @@ import ExportSection from './pages/home/exports/ExportSection';
 import MakingProcess from './pages/home/makingProcess/MakingProcess';
 import Footer from './components/footer/Footer';
 import WhatsAppFloat from './components/whatsapp/WhatsAppFloat';
+import MaintenanceBanner from './components/maintenance/MaintenanceBanner';
 import { applyRouteSeo } from './utils/seo';
 
 const ProductsPage = lazy(() => import('./pages/products/ProductsPage'));
@@ -142,6 +143,7 @@ export default function App() {
 
   return (
     <div id="top">
+      <MaintenanceBanner />
       <main>
         {view === 'products' ? (
           <Suspense fallback={<div style={{ minHeight: '100vh', background: '#faf7f1' }} />}>
