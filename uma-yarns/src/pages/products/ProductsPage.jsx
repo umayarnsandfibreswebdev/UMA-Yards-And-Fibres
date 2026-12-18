@@ -362,7 +362,7 @@ export default function ProductsPage({
               })
             }
           >
-            Business Enquiry
+            Enquiry
           </button>
         </div>
       </header>
@@ -520,7 +520,6 @@ export default function ProductsPage({
                     {detailCategory.number} ·{' '}
                     {detailCategory.name.toUpperCase()}
                   </span>
-                  <span>COIMBATORE MILL DISPATCH</span>
                 </div>
 
                 <div className="prod-dropbox-frame">
@@ -529,25 +528,8 @@ export default function ProductsPage({
                     alt={`Bulk ${detailProduct.name}${detailProduct.subtitle ? ` — ${detailProduct.subtitle}` : ''} | Uma Yarns & Fibres Coimbatore`}
                     className="prod-dropbox-img"
                   />
-                  <div className="prod-dropbox-caption">
-                    <span>{detailProduct.name}</span>
-                    <span>MILL SAMPLE</span>
-                  </div>
-                </div>
 
-                {Array.isArray(detailProduct.highlights) &&
-                  detailProduct.highlights.length > 0 && (
-                    <div className="prod-dropbox-highlights">
-                      <span className="prod-dropbox-highlights-title">
-                        MILL &amp; QUALITY HIGHLIGHTS
-                      </span>
-                      <ul className="prod-dropbox-highlights-list">
-                        {detailProduct.highlights.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+                </div>
               </div>
 
               {/* Right Column: Product Title, Subtitle, Certifications, Summary & Specs */}

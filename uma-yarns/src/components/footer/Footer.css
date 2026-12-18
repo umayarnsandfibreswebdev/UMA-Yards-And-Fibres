@@ -73,6 +73,11 @@
   gap: 0.85rem;
 }
 
+.uma-footer .uma-rlogo-mark,
+.uma-footer .uma-rlogo:hover .uma-rlogo-mark {
+  animation: none;
+}
+
 .uma-footer-logo {
   width: 46px;
   height: 46px;

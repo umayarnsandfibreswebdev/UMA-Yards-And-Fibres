@@ -159,7 +159,7 @@ export default function App() {
           <>
             <Hero onOpenProducts={() => navigateToProducts('fiber')} />
             <Heritage />
-            <ProductShowcase onEnquireProduct={handleEnquireProduct} />
+            <ProductShowcase onOpenCategory={(categoryId) => navigateToProducts(categoryId)} />
             <MakingProcess />
             <ExportSection />
           </>

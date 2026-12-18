@@ -1,72 +1,37 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { PROCESS_STAGES as STAGES } from './makingProcessData';
 import './MakingProcess.css';
 
-const MakingProcessScene = lazy(() => import('./MakingProcessScene'));
-
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-// Mirrors STATION_T / STATION_SIDE in MakingProcessScene
-const STATION_T = [0.1, 0.3, 0.5, 0.7, 0.9];
-const PHOTO_ON_RIGHT = [false, true, false, true, false];
-
-function getReachedStageIndex(p) {
-  for (let i = STATION_T.length - 1; i >= 0; i--) {
-    if (p >= STATION_T[i] - 0.005) return i;
-  }
-  return -1;
-}
-
 export default function MakingProcess() {
-  const sectionRef = useRef(null);
-  const trackRef = useRef(null);
-  const progressRef = useRef(0);
-  const captionRefs = useRef([]);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [reachedIndex, setReachedIndex] = useState(-1);
-  const [sceneReady, setSceneReady] = useState(false);
+  const timelineRef = useRef(null);
+  const spineFillRef = useRef(null);
+  const rowRefs = useRef([]);
+  const videoRefs = useRef([]);
+  const [revealed, setRevealed] = useState(() => STAGES.map((_, i) => i === 0));
 
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || sceneReady) return undefined;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setSceneReady(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: '450px 0px' }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [sceneReady]);
-
+  // Scroll-drawn vertical thread spine
   useEffect(() => {
     let raf = null;
 
-    const update = () => {
+    const updateSpine = () => {
       raf = null;
-      const el = trackRef.current;
-      if (!el) return;
+      const el = timelineRef.current;
+      const fill = spineFillRef.current;
+      if (!el || !fill) return;
 
       const rect = el.getBoundingClientRect();
-      const range = Math.max(el.offsetHeight - window.innerHeight, 1);
-      const p = clamp(-rect.top / range, 0, 1);
-      progressRef.current = p;
-
-      const idx = clamp(Math.floor(p * STAGES.length), 0, STAGES.length - 1);
-      setActiveIndex((prev) => (prev === idx ? prev : idx));
-
-      const reached = getReachedStageIndex(p);
-      setReachedIndex((prev) => (prev === reached ? prev : reached));
+      const triggerY = window.innerHeight * 0.6;
+      const p = clamp((triggerY - rect.top) / Math.max(rect.height, 1), 0, 1);
+      fill.style.transform = `scaleY(${p.toFixed(4)})`;
     };
 
     const onScroll = () => {
-      if (raf === null) raf = requestAnimationFrame(update);
+      if (raf === null) raf = requestAnimationFrame(updateSpine);
     };
 
-    update();
+    updateSpine();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
@@ -76,76 +41,128 @@ export default function MakingProcess() {
     };
   }, []);
 
-  const stage = STAGES[activeIndex];
+  // Scroll reveal + viewport-synced video playback
+  useEffect(() => {
+    const rows = rowRefs.current.filter(Boolean);
+    if (!rows.length) return undefined;
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const idx = Number(entry.target.dataset.index);
+          setRevealed((prev) => {
+            if (prev[idx]) return prev;
+            const next = [...prev];
+            next[idx] = true;
+            return next;
+          });
+        });
+      },
+      { threshold: 0.16, rootMargin: '0px 0px -6% 0px' }
+    );
+
+    const playObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const idx = Number(entry.target.dataset.index);
+          const vid = videoRefs.current[idx];
+          if (!vid) return;
+          if (entry.isIntersecting) {
+            const p = vid.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } else {
+            vid.pause();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    rows.forEach((row) => {
+      revealObserver.observe(row);
+      playObserver.observe(row);
+    });
+
+    return () => {
+      revealObserver.disconnect();
+      playObserver.disconnect();
+    };
+  }, []);
 
   return (
     <section
-      ref={sectionRef}
       id="process"
       className="making-section"
       aria-label="Manufacturing and Spinning Process"
     >
-      <div
-        ref={trackRef}
-        className="making-track"
-        style={{ height: `${STAGES.length * 100}vh` }}
-      >
-        <div className="making-sticky">
-          <header className="making-section-header">
-            <div className="making-kicker">
-              </div>
-            <h2 className="making-headline">
-              From Raw Bale <em>to Dyed Finish.</em>
-            </h2>
-          </header>
+      <div className="making-container">
+        <header className="making-section-header">
+          <div className="making-kicker">
+            <span className="making-kicker-line" />
+            <span>Five-Stage Mill Process</span>
+          </div>
+          <h2 className="making-headline">
+            From Raw Bale <em>to Dyed Finish.</em>
+          </h2>
+        </header>
 
-          <div className="making-scene-wrap">
-            {sceneReady && (
-              <Suspense fallback={null}>
-                <MakingProcessScene
-                  progressRef={progressRef}
-                  captionRefs={captionRefs}
-                />
-              </Suspense>
-            )}
+        <div ref={timelineRef} className="making-timeline">
+          <div className="making-spine" aria-hidden="true">
+            <div ref={spineFillRef} className="making-spine-fill" />
+          </div>
 
-            <div className="making-scene-hud" aria-hidden="true">
-              <span className="making-scene-stage-tag">
-                {stage.step} / {String(STAGES.length).padStart(2, '0')}
-              </span>
-              <span className="making-scene-hint">Scroll to unspool</span>
-            </div>
+          {STAGES.map((stage, idx) => {
+            const isRevealed = revealed[idx];
+            const isReversed = idx % 2 === 1;
 
-            {STAGES.map((s, idx) => {
-              const isReached = idx <= reachedIndex;
-              const isCurrentMobile = idx === activeIndex && isReached;
-              const sideClass = PHOTO_ON_RIGHT[idx]
-                ? 'is-caption-left'
-                : 'is-caption-right';
+            return (
+              <article
+                key={stage.id}
+                ref={(el) => {
+                  rowRefs.current[idx] = el;
+                }}
+                data-index={idx}
+                className={`making-row ${isReversed ? 'is-reversed' : ''} ${
+                  isRevealed ? 'is-revealed' : ''
+                }`}
+              >
+                <div className="making-node" aria-hidden="true">
+                  <span>{stage.step}</span>
+                </div>
 
-              return (
-                <div
-                  key={s.id}
-                  ref={(el) => {
-                    captionRefs.current[idx] = el;
-                  }}
-                  className={`making-stage-caption ${sideClass} ${
-                    isReached ? 'is-reached' : ''
-                  } ${isCurrentMobile ? 'is-mobile-active' : ''}`}
-                  aria-hidden={!isReached}
-                >
-                  <div className="making-caption-progress" aria-hidden="true">
-                    <span
-                      className="making-caption-progress-fill"
-                      style={{ width: `${((idx + 1) / STAGES.length) * 100}%` }}
+                <div className="making-media-col">
+                  <div className="making-video-frame">
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[idx] = el;
+                      }}
+                      className="making-video"
+                      src={stage.video}
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-label={`${stage.title} process video`}
                     />
                   </div>
-                  <h3 className="making-caption-title">{s.title}</h3>
-                  <p className="making-caption-sub">{s.subtitle}</p>
                 </div>
-              );
-            })}
-          </div>
+
+                <div className="making-copy-col">
+                  <div className="making-stage-meta">
+                    <span className="making-stage-step">
+                      {stage.step} / {String(STAGES.length).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  <h3 className="making-stage-title">{stage.title}</h3>
+                  <p className="making-stage-sub">{stage.subtitle}</p>
+
+                  
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

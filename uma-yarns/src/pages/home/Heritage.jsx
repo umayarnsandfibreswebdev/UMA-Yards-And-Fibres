@@ -220,7 +220,7 @@ export default function Heritage() {
             <p className="heritage-body-copy">
               Every lot is managed from raw bale selection to container-load and bale-level
               MOQ dispatch. We serve domestic Tamil Nadu &amp; pan-India textile hubs
-              (Tiruppur, Karur, Erode, Mumbai, Delhi NCR) and international importers via
+              and international importers via
               Tuticorin and Chennai ports with GOTS, GRS, BCI, OCS, and OEKO-TEX certified
               quality.
             </p>
